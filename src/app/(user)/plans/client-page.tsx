@@ -3,7 +3,7 @@
 import { NotePencilIcon } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { setActivePlan } from "@/actions/plans";
-import { PageTitleCard, SectionTitleCard } from "@/common";
+import { PageTitleCard } from "@/common";
 import {
 	Empty,
 	EmptyContent,
@@ -12,7 +12,7 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/components/ui/empty";
-import { Separator } from "@/components/ui/separator";
+
 import type { PlanWithStructure } from "@/db/schema";
 import { CreatePlanDialog } from "@/plan-dialogs";
 import {
@@ -115,7 +115,6 @@ export default function PlansClientView({
 			/>
 
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Your Plans" />
 				<PlansOverviewCards
 					plans={plans}
 					selectedPlanId={selectedPlanId}
@@ -130,11 +129,7 @@ export default function PlansClientView({
 				/>
 			</div>
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Plan Structure" />
-
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start w-full">
 					<div className="lg:col-span-1 space-y-3 w-full">
 						<PlanDetailsCard
@@ -153,10 +148,7 @@ export default function PlansClientView({
 				</div>
 			</div>
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Plan Settings" />
 				<PlanSettingsCard plan={activePlan} />
 			</div>
 		</section>

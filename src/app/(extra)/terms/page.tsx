@@ -7,12 +7,7 @@ import {
 	FileTextIcon,
 	UserIcon,
 } from "@phosphor-icons/react";
-import {
-	BackButton,
-	CardsHeader,
-	PageTitleCard,
-	SectionTitleCard,
-} from "@/common";
+import { BackButton, CardsHeader, PageTitleCard } from "@/common";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -51,7 +46,6 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
 
 function PolicySection({
 	id,
-	title,
 	children,
 }: {
 	id: string;
@@ -60,7 +54,6 @@ function PolicySection({
 }) {
 	return (
 		<section id={id} className="fcol3 scroll-mt-24">
-			<SectionTitleCard title={title} />
 			<Card className="fcard-flat">
 				<CardContent className="p-5 fcol4">{children}</CardContent>
 			</Card>
@@ -241,8 +234,9 @@ export default function Terms() {
 					</p>
 				</PolicySection>
 
+				<Separator />
+
 				<section id="contact" className="fcol3 scroll-mt-24">
-					<SectionTitleCard title="Contact" />
 					<Card className="fcard-flat">
 						<CardsHeader icon={AtIcon} title="Get in touch" />
 						<CardContent className="p-5 pt-1 fcol4">

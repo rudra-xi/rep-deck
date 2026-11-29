@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { getMetricsData } from "@/actions/metrics";
-import { PageTitleCard, SectionTitleCard, WeightBodyFatTrend } from "@/common";
-import { Separator } from "@/components/ui/separator";
+import { PageTitleCard, WeightBodyFatTrend } from "@/common";
+
 import {
 	DataQualityCard,
 	MeasurementGuide,
@@ -47,30 +47,20 @@ export function MetricsClientPage() {
 			/>
 
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Quick Stats" />
 				<QuickStats stats={initialData?.stats} loading={loading} />
 			</div>
 
-			<Separator />
-
 			<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
 				<div className="space-y-3 w-full">
-					<SectionTitleCard title="New Measurement" />
 					<QuickAddMeasurementForm />
 				</div>
 
-				<Separator className="block lg:hidden" />
-
 				<div className="space-y-3 w-full">
-					<SectionTitleCard title="How to Measure" />
 					<MeasurementGuide />
 				</div>
 			</div>
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Tracking Health" />
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start w-full">
 					<DataQualityCard
 						daysSinceLastMeasurement={
@@ -86,10 +76,7 @@ export function MetricsClientPage() {
 				</div>
 			</div>
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Body Trends" />
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
 					<WeightBodyFatTrend
 						initialData={initialData?.chartData || []}

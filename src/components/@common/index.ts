@@ -7,7 +7,6 @@ import { PageTitleCard } from "./page-title-card";
 import { PlanDayBreakdownCard } from "./plan-day-breakdown";
 import { ScheduleHeatmap } from "./schedule-heatmap";
 import { ScheduleHeatmapCard } from "./schedule-heatmap-card";
-import { SectionTitleCard } from "./section-title-card";
 import { UnitProvider, useUnits } from "./unit-provider";
 import { type ViewMode, ViewToggle } from "./view-toggle";
 import { WeightBodyFatTrend } from "./weight-body-fat-trend";
@@ -17,7 +16,6 @@ export {
 	Footer,
 	BackButton,
 	PageTitleCard,
-	SectionTitleCard,
 	Logo,
 	UnitProvider,
 	useUnits,

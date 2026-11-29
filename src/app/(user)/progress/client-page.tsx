@@ -6,10 +6,9 @@ import {
 	PageTitleCard,
 	PlanDayBreakdownCard,
 	ScheduleHeatmapCard,
-	SectionTitleCard,
 	WeightBodyFatTrend,
 } from "@/common";
-import { Separator } from "@/components/ui/separator";
+
 import {
 	IndividualLiftDetailsCard,
 	LowerBodyTrend,
@@ -43,8 +42,6 @@ export default function ProgressClientPage({
 
 			{/* ── Activity & Consistency ─────────────────────────── */}
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Activity & Consistency" />
-
 				<div className="space-y-6 w-full">
 					{/* Row 1: Breakdown (2 cols) + Right column (Heatmap + Frequency) */}
 					<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start w-full">
@@ -70,30 +67,21 @@ export default function ProgressClientPage({
 				</div>
 			</div>
 
-			<Separator />
-
 			{/* ── Body Composition ───────────────────────────────── */}
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Body Composition" />
 				<WeightBodyFatTrend />
 			</div>
 
-			<Separator />
-
 			{/* ── Measurements Progress ──────────────────────────── */}
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Measurements Progress" />
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
 					<UpperBodyTrend />
 					<LowerBodyTrend />
 				</div>
 			</div>
 
-			<Separator />
-
 			{/* ── Strength Performance ───────────────────────────── */}
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Strength Performance" />
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
 					<StrengthOverviewCard
 						timeRange={timeRange}
