@@ -7,8 +7,8 @@ import {
 	ProfileSection,
 	ThemeSection,
 } from "@/account";
-import { PageTitleCard, SectionTitleCard } from "@/common";
-import { Separator } from "@/components/ui/separator";
+import { PageTitleCard, } from "@/common";
+
 import type { UserPreferences, UserProfile } from "@/types";
 
 interface AccountClientPageProps {
@@ -28,14 +28,10 @@ export function AccountClientPage({
 			/>
 
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Profile" />
 				<ProfileSection profile={initialProfile} />
 			</div>
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Preferences" />
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
 					<PreferencesSection
 						initialPreferences={initialPreferences}
@@ -44,10 +40,7 @@ export function AccountClientPage({
 				</div>
 			</div>
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Support" />
 				<div className="space-y-6 w-full">
 					<FeedbackSection />
 					<AboutSection />
