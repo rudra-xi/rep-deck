@@ -49,9 +49,9 @@ export function SessionExercises({
 	if (entries.length === 0) return null;
 
 	return (
-		<div className="space-y-2 w-full">
+		<div className="space-y-6 w-full mt-4">
 			<div className="fcy gap-1.5 px-0.5">
-				<span className="ftext-2xs font-bold fupper fmuted">
+				<span className="ftext-2xs font-bold fupper text-primary">
 					Extra Work
 				</span>
 				<span className="ftext-2xs fmuted italic">
