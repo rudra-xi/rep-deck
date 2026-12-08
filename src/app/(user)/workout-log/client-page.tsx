@@ -3,7 +3,7 @@
 import { FilePlusIcon, MoonIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PageTitleCard, SectionTitleCard } from "@/common";
+import { PageTitleCard } from "@/common";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -14,7 +14,7 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/components/ui/empty";
-import { Separator } from "@/components/ui/separator";
+
 import type { PlanWithStructure } from "@/db/schema";
 import {
 	useExerciseInputs,
@@ -25,9 +25,10 @@ import { dayIndexForDate } from "@/lib/weekday-anchor";
 import type { LoggedSet } from "@/types";
 import {
 	ActiveSessionSummary,
+	AddExerciseDialog,
 	DaySelector,
 	PlannedExercises,
-	QuickAddExtra,
+	SessionExercises,
 } from "@/workout-log";
 
 interface WorkoutLogClientViewProps {
@@ -46,7 +47,6 @@ export default function WorkoutLogClientView({
 		setSelectedDayIndex,
 		sessionDate,
 		setSessionDate,
-		addSet,
 		clearDraft,
 	} = useWorkoutDraft(initialPlan?.days?.[0]?.dayIndex || 1);
 
@@ -121,6 +121,17 @@ export default function WorkoutLogClientView({
 		scheduledDayIndex,
 	]);
 
+	const handleUpdateExerciseNotes = (exerciseName: string, notes: string) => {
+		const targetName = exerciseName.trim().toLowerCase();
+		setLoggedSets((prev) =>
+			prev.map((s) =>
+				s.exerciseName.trim().toLowerCase() === targetName
+					? { ...s, notes }
+					: s,
+			),
+		);
+	};
+
 	const handleAddExerciseSets = (
 		newSets: Array<Omit<LoggedSet, "id"> & { templateId?: string }>,
 	) => {
@@ -153,6 +164,51 @@ export default function WorkoutLogClientView({
 		setLoggedSets((prevSets) =>
 			prevSets.filter((s) => s.templateId !== templateId),
 		);
+	};
+
+	const handleAddLoggedSet = (exerciseName: string) => {
+		const targetName = exerciseName.trim().toLowerCase();
+		setLoggedSets((prev) => {
+			const existing = prev.filter(
+				(s) => s.exerciseName.trim().toLowerCase() === targetName,
+			);
+			const nextNumber =
+				existing.reduce(
+					(max, s) => Math.max(max, Number(s.setNumber) || 0),
+					0,
+				) + 1;
+			const newSet: LoggedSet = {
+				id: crypto.randomUUID(),
+				exerciseName,
+				setNumber: nextNumber,
+				weight: "",
+				reps: "",
+				rpe: "",
+				notes: "",
+			};
+			return [...prev, newSet];
+		});
+	};
+
+	const handleUpdateLoggedSet = (
+		exerciseName: string,
+		setNumber: number,
+		patch: Partial<Pick<LoggedSet, "weight" | "reps" | "rpe" | "notes">>,
+	) => {
+		const targetName = exerciseName.trim().toLowerCase();
+		setLoggedSets((prev) =>
+			prev.map((s) => {
+				if (s.exerciseName.trim().toLowerCase() !== targetName)
+					return s;
+				const sNum = Number(s.setNumber) || 0;
+				if (sNum !== setNumber) return s;
+				return { ...s, ...patch };
+			}),
+		);
+	};
+
+	const handleRemoveLoggedSet = (id: string) => {
+		setLoggedSets((prev) => prev.filter((s) => s.id !== id));
 	};
 
 	const handleClearDraft = () => {
@@ -197,7 +253,6 @@ export default function WorkoutLogClientView({
 
 	const datePickerSection = (
 		<div className="space-y-3 w-full">
-			<SectionTitleCard title="Session" />
 			<DaySelector
 				programName={initialPlan.name}
 				days={initialPlan.days || []}
@@ -225,8 +280,6 @@ export default function WorkoutLogClientView({
 				/>
 
 				{datePickerSection}
-
-				<Separator />
 
 				<Card size="sm" className="fcard-flat card-ease">
 					<Empty className="p-10 sm:p-14 text-center w-full">
@@ -284,10 +337,13 @@ export default function WorkoutLogClientView({
 
 			{datePickerSection}
 
-			<Separator />
-
 			<div className="space-y-3 w-full">
-				<SectionTitleCard title="Session Workflow" />
+				<div className="flex justify-end">
+					<AddExerciseDialog
+						plannedExercises={currentDay?.exercises || []}
+						onAddExercise={handleAddExerciseSets}
+					/>
+				</div>
 				<PlannedExercises
 					exercises={currentDay?.exercises || []}
 					performanceMap={performanceMap}
@@ -296,34 +352,29 @@ export default function WorkoutLogClientView({
 					onAddExerciseSets={handleAddExerciseSets}
 					onRemoveExerciseSets={handleRemoveExerciseSets}
 				/>
+				<SessionExercises
+					loggedSets={loggedSets}
+					plannedExerciseNames={(currentDay?.exercises || []).map(
+						(e) => e.name,
+					)}
+					onUpdateSet={handleUpdateLoggedSet}
+					onRemoveSet={handleRemoveLoggedSet}
+					onAddSet={handleAddLoggedSet}
+					onUpdateNotes={handleUpdateExerciseNotes}
+				/>
 			</div>
 
-			<Separator />
-
-			<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start w-full">
-				<div className="lg:col-span-2 space-y-3 w-full order-3 lg:order-1">
-					<SectionTitleCard title="Live Log" />
-					<ActiveSessionSummary
-						loggedSets={loggedSets}
-						notes={notes}
-						setNotes={setNotes}
-						performanceMap={performanceMap}
-						programId={initialPlan.id}
-						dayIndex={selectedDayIndex}
-						sessionDate={sessionDate}
-						onSuccess={handleClearDraft}
-					/>
-				</div>
-
-				<Separator className="block lg:hidden order-2" />
-
-				<div className="lg:col-span-1 space-y-3 w-full order-1 lg:order-2">
-					<SectionTitleCard title="Ad-hoc Work" />
-					<QuickAddExtra
-						plannedExercises={currentDay?.exercises || []}
-						onAddSet={addSet}
-					/>
-				</div>
+			<div className="space-y-3 w-full">
+				<ActiveSessionSummary
+					loggedSets={loggedSets}
+					notes={notes}
+					setNotes={setNotes}
+					performanceMap={performanceMap}
+					programId={initialPlan.id}
+					dayIndex={selectedDayIndex}
+					sessionDate={sessionDate}
+					onSuccess={handleClearDraft}
+				/>
 			</div>
 		</section>
 	);

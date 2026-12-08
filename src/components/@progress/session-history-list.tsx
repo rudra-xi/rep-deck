@@ -177,12 +177,12 @@ export function SessionHistoryList({
 						})();
 
 						return (
-						<button
-							key={session.id}
-							type="button"
-							onClick={() => navigateToSession(session.id)}
-							className="w-full text-left py-2.5 fcb hover:bg-background/40 transition-colors cursor-pointer px-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-						>
+							<button
+								key={session.id}
+								type="button"
+								onClick={() => navigateToSession(session.id)}
+								className="w-full text-left py-2.5 fcb hover:bg-background/40 transition-colors cursor-pointer px-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+							>
 								<div className="space-y-0.5 min-w-0">
 									<div className="fcy gap-2">
 										<span className="text-xs font-bold text-foreground sh0">

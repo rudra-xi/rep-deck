@@ -1,13 +1,15 @@
 import { ActiveSessionSummary } from "./active-session-summary";
+import { AddExerciseDialog } from "./add-exercise-dialog";
 import { DaySelector } from "./day-selector";
 import { WorkoutDetail } from "./id/workout-detail";
 import { PlannedExercises } from "./planned-exercises";
-import { QuickAddExtra } from "./quick-add-extra";
+import { SessionExercises } from "./session-exercises";
 
 export {
-	QuickAddExtra,
+	AddExerciseDialog,
 	ActiveSessionSummary,
 	PlannedExercises,
 	DaySelector,
 	WorkoutDetail,
+	SessionExercises,
 };

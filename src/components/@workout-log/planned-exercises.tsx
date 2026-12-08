@@ -7,9 +7,11 @@ import {
 	ChatTextIcon,
 	CheckIcon,
 	ChecksIcon,
+	PlusIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
 import { useUnits } from "@/common";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -67,8 +69,15 @@ export function PlannedExercises({
 }: PlannedExercisesProps) {
 	const [openStates, setOpenStates] = useState<Record<string, boolean>>({});
 
-	const { handleInputChange, getSetInput, getExerciseNote, setExerciseNote } =
-		useExerciseInputs();
+	const {
+		handleInputChange,
+		getSetInput,
+		getExerciseNote,
+		setExerciseNote,
+		getExtraSets,
+		addExtraSet,
+	} = useExerciseInputs();
+
 	const { weightUnit, fmtWeightStr } = useUnits();
 
 	const isTemplateLogged = (templateId: string) =>
@@ -80,7 +89,7 @@ export function PlannedExercises({
 			return;
 		}
 
-		const targetSetsCount = ex.targetSets || 1;
+		const targetSetsCount = (ex.targetSets || 1) + getExtraSets(ex.id);
 		const currentNote = getExerciseNote(ex.id).trim();
 		const validSets: Array<
 			Omit<LoggedSet, "id"> & { templateId?: string }
@@ -104,6 +113,10 @@ export function PlannedExercises({
 
 		if (validSets.length > 0) {
 			onAddExerciseSets(validSets);
+		} else {
+			toast.error("No sets to log", {
+				description: "Fill in at least one set's weight and reps.",
+			});
 		}
 	};
 
@@ -143,10 +156,13 @@ export function PlannedExercises({
 	return (
 		<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
 			{exercises.map((ex) => {
+				const baseSets = ex.targetSets || 1;
+				const extra = getExtraSets(ex.id);
 				const setArray = Array.from(
-					{ length: ex.targetSets || 1 },
+					{ length: baseSets + extra },
 					(_, i) => i + 1,
 				);
+
 				const isOpen = openStates[ex.id] ?? true;
 				const isCompleted = isTemplateLogged(ex.id);
 
@@ -393,7 +409,20 @@ export function PlannedExercises({
 										</div>
 									);
 								})}
-
+								<Button
+									type="button"
+									variant="ghost"
+									size="sm"
+									disabled={isCompleted}
+									onClick={() => addExtraSet(ex.id)}
+									className="w-full h-7 text-[10px] rounded-none border border-dashed border-primary/40 fmuted hover:text-foreground hover:border-primary/40 gap-1"
+								>
+									<PlusIcon
+										className="size-3"
+										weight="bold"
+									/>
+									Add set
+								</Button>
 								<Input
 									placeholder="Exercise note (e.g. seat height 4, felt easy)..."
 									disabled={isCompleted}
