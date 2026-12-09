@@ -6,18 +6,20 @@ import {
 	FolderStarIcon,
 } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
-import type React from "react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { deletePlan } from "@/actions/plans";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
 import type { PlanWithStructure } from "@/db/schema";
+import { WEEKDAY_NAMES } from "@/lib/weekday-anchor";
 import {
 	CreatePlanDialog,
 	DeletePlanDialog,
 	DuplicatePlanDialog,
+	EditPlanDialog,
 } from "@/plan-dialogs";
 import { PlansOverviewSkeleton } from "@/skeletons";
 
@@ -64,9 +66,7 @@ function PlanCardItem({
 		}
 	};
 
-	const handleSetActive = async (e: React.MouseEvent) => {
-		e.stopPropagation();
-
+	const handleSetActive = async () => {
 		if (plan.active) {
 			toast.info(`"${plan.name}" is already active`, {
 				description:
@@ -153,32 +153,39 @@ function PlanCardItem({
 						{formattedStartDate}
 					</span>
 				</div>
+				{plan.anchorWeekday != null && (
+					<div className="fcb text-[11px] text-muted-foreground">
+						<span>Anchor:</span>
+						<span className="font-semibold fmuted">
+							{WEEKDAY_NAMES[plan.anchorWeekday]}
+						</span>
+					</div>
+				)}
 
 				<div className="fcb gap-2 border-t border-border/40 pt-2.5">
-					<span
-						className={`text-[10px] border font-bold uppercase px-2 py-0.5 rounded-none base-ease ${
-							plan.active
-								? "bg-primary/10 text-primary border-primary"
-								: "text-muted-foreground border-border"
-						}`}
-					>
-						{plan.active ? "Active" : "Archived"}
-					</span>
-
-					{!plan.active && (
-						<Button
-							size="sm"
-							variant="outline"
-							onClick={handleSetActive}
-							disabled={isActivating}
-							className="h-6 px-2 text-[10px] rounded-none hover:bg-primary/10 hover:text-primary disabled:opacity-50"
+					<div className="fcol1">
+						<span
+							className={`${plan.active ? "text-primary" : "fmuted"} text-[10px] font-bold uppercase`}
 						>
-							{isActivating ? "Activating..." : "Set Active"}
-						</Button>
-					)}
+							{plan.active ? "Active" : "Archived"}
+						</span>
+						{plan.active && (
+							<span className="ftext-2xs fmuted">
+								Current training plan
+							</span>
+						)}
+					</div>
+					<Switch
+						checked={plan.active}
+						onCheckedChange={() => handleSetActive()}
+						disabled={isActivating}
+						onClick={(e) => e.stopPropagation()}
+						className="shrink-0"
+					/>
 				</div>
 
 				<div className="flex items-end justify-end gap-2">
+					<EditPlanDialog plan={plan} />
 					<DuplicatePlanDialog plan={plan} />
 					<DeletePlanDialog
 						planName={plan.name}

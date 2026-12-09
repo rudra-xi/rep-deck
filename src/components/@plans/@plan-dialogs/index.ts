@@ -8,12 +8,13 @@ import { DuplicateDayDialog } from "./duplicate-day-dialog";
 import { DuplicatePlanDialog } from "./duplicate-plan-dialog";
 import { EditDayDialog } from "./edit-day-dialog";
 import { EditExerciseDialog } from "./edit-exercise-dialog";
-
+import { EditPlanDialog } from "./edit-plan-dialog";
 export {
 	CreatePlanDialog,
 	DeletePlanDialog,
 	CreateDayDialog,
 	DeleteDayDialog,
+	EditPlanDialog,
 	EditDayDialog,
 	DuplicateDayDialog,
 	EditExerciseDialog,

@@ -15,12 +15,7 @@ import {
 
 import type { PlanWithStructure } from "@/db/schema";
 import { CreatePlanDialog } from "@/plan-dialogs";
-import {
-	DayExercisesList,
-	PlanDetailsCard,
-	PlanSettingsCard,
-	PlansOverviewCards,
-} from "@/plans";
+import { DayExercisesList, PlanDetailsCard, PlansOverviewCards } from "@/plans";
 
 interface PlansClientViewProps {
 	initialPlans: PlanWithStructure[];
@@ -114,22 +109,22 @@ export default function PlansClientView({
 				subTitle="Build, version, and switch between training programs"
 			/>
 
-			<div className="space-y-3 w-full">
-				<PlansOverviewCards
-					plans={plans}
-					selectedPlanId={selectedPlanId}
-					onSelectPlan={(id) => {
-						setSelectedPlanId(id);
-						const plan = plans.find((p) => p.id === id);
-						if (plan?.days.length) {
-							setSelectedDayId(plan.days[0].id);
-						}
-					}}
-					onSetActivePlan={handleSetActivePlan}
-				/>
-			</div>
+			<div className="space-y-6 w-full">
+				<div className="w-full">
+					<PlansOverviewCards
+						plans={plans}
+						selectedPlanId={selectedPlanId}
+						onSelectPlan={(id) => {
+							setSelectedPlanId(id);
+							const plan = plans.find((p) => p.id === id);
+							if (plan?.days.length) {
+								setSelectedDayId(plan.days[0].id);
+							}
+						}}
+						onSetActivePlan={handleSetActivePlan}
+					/>
+				</div>
 
-			<div className="space-y-3 w-full">
 				<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start w-full">
 					<div className="lg:col-span-1 space-y-3 w-full">
 						<PlanDetailsCard
@@ -147,10 +142,7 @@ export default function PlansClientView({
 					</div>
 				</div>
 			</div>
-
-			<div className="space-y-3 w-full">
-				<PlanSettingsCard plan={activePlan} />
-			</div>
 		</section>
 	);
 }
+// FIX: here layout
