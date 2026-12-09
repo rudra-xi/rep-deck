@@ -95,21 +95,21 @@ export function EditPlanDialog({ plan }: EditPlanDialogProps) {
 
 	return (
 		<Dialog open={open} onOpenChange={setOpen}>
-		<DialogTrigger
-			render={
-				<Button
-					size="icon"
-					variant="ghost"
-					onClick={(e) => {
-						e.stopPropagation();
-						setOpen(true);
-					}}
-					className="rounded-none h-7 border-border/80 text-primary bg-muted/40"
-				>
-					<PencilSimpleIcon className="size-3" weight="bold" />
-				</Button>
-			}
-		/>
+			<DialogTrigger
+				render={
+					<Button
+						size="icon"
+						variant="ghost"
+						onClick={(e) => {
+							e.stopPropagation();
+							setOpen(true);
+						}}
+						className="rounded-none h-7 border-border/80 text-primary bg-muted/40"
+					>
+						<PencilSimpleIcon className="size-3" weight="bold" />
+					</Button>
+				}
+			/>
 
 			<DialogContent className="sm:max-w-md rounded-none border-secondary/50 bg-card">
 				<form onSubmit={handleSubmit}>

@@ -7,7 +7,7 @@ import {
 	ProfileSection,
 	ThemeSection,
 } from "@/account";
-import { PageTitleCard, } from "@/common";
+import { PageTitleCard } from "@/common";
 
 import type { UserPreferences, UserProfile } from "@/types";
 
