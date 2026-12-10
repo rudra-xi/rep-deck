@@ -145,4 +145,3 @@ export default function PlansClientView({
 		</section>
 	);
 }
-// FIX: here layout
