@@ -1,20 +1,28 @@
 "use client";
 
-import type { PlanDayBreakdown, ScheduleHeatmapDay } from "@/actions/progress";
-import {
-	PageTitleCard,
-	PlanDayBreakdownCard,
-	ScheduleHeatmapCard,
-} from "@/common";
+import type {
+	WeeklyConsistencyResult,
+	WeeklyVolumeResult,
+} from "@/actions/dashboard";
+import type { PlanDayBreakdown } from "@/actions/progress";
+import { PageTitleCard, PlanDayBreakdownCard } from "@/common";
 
-import { KpiCards, LastWorkoutCard, StrengthChart } from "@/dashboard";
+import {
+	KpiCards,
+	LastWorkoutCard,
+	StrengthChart,
+	TrainingVolumeTrend,
+	WeeklyConsistencyStrip,
+} from "@/dashboard";
 import { useDashboardData } from "@/hooks";
 
 interface DashboardClientPageProps {
 	initialData?: Awaited<
 		ReturnType<typeof import("@/actions/dashboard").getDashboardData>
 	>;
-	scheduleData?: ScheduleHeatmapDay[];
+	// scheduleData removed
+	consistencyData?: WeeklyConsistencyResult;
+	volumeData?: WeeklyVolumeResult;
 	breakdownData?: PlanDayBreakdown[];
 	anchorWeekday?: number | null;
 	programName?: string;
@@ -22,10 +30,11 @@ interface DashboardClientPageProps {
 
 export function DashboardClientPage({
 	initialData,
-	scheduleData,
 	breakdownData = [],
 	anchorWeekday,
 	programName,
+	consistencyData,
+	volumeData,
 }: DashboardClientPageProps) {
 	const { data, loading } = useDashboardData();
 
@@ -41,23 +50,13 @@ export function DashboardClientPage({
 				<KpiCards data={data?.kpis} loading={loading} />
 			</div>
 
-			<div className="space-y-3 w-full">
-				<ScheduleHeatmapCard
-					data={scheduleData ?? []}
-					weeks={24}
-					title="Last 24 weeks"
+			<div className="grid grid-cols-1 lg:grid-cols-2 gap-3 w-full">
+				<WeeklyConsistencyStrip
+					data={consistencyData}
+					loading={loading}
 				/>
+				<TrainingVolumeTrend data={volumeData} loading={loading} />
 			</div>
-
-			{/* Per-day breakdown */}
-			<div className="space-y-3 w-full">
-				<PlanDayBreakdownCard
-					data={breakdownData}
-					anchorWeekday={anchorWeekday}
-					programName={programName}
-				/>
-			</div>
-
 			{/* Strength trend + Last workout */}
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start w-full">
 				<div className="lg:col-span-2 space-y-3 w-full">
@@ -73,6 +72,14 @@ export function DashboardClientPage({
 						loading={loading}
 					/>
 				</div>
+			</div>
+			{/* Per-day breakdown */}
+			<div className="space-y-3 w-full">
+				<PlanDayBreakdownCard
+					data={breakdownData}
+					anchorWeekday={anchorWeekday}
+					programName={programName}
+				/>
 			</div>
 		</section>
 	);

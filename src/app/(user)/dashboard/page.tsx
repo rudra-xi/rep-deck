@@ -1,24 +1,35 @@
-import { getDashboardData } from "@/actions/dashboard";
-import { getPlanDayBreakdown, getScheduleHeatmap } from "@/actions/progress";
+import {
+	getDashboardData,
+	getWeeklyConsistency,
+	getWeeklyVolume,
+} from "@/actions/dashboard";
+import { getPlanDayBreakdown } from "@/actions/progress";
 import { getActiveWorkoutPlan } from "@/actions/workout";
 import { DashboardClientPage } from "./client-page";
 
 export default async function DashboardPage() {
-	const [dashboardData, scheduleData, breakdownData, activePlan] =
-		await Promise.all([
-			getDashboardData(),
-			getScheduleHeatmap(24),
-			getPlanDayBreakdown(2),
-			getActiveWorkoutPlan(),
-		]);
+	const [
+		dashboardData,
+		breakdownData,
+		activePlan,
+		consistencyData,
+		volumeData,
+	] = await Promise.all([
+		getDashboardData(),
+		getPlanDayBreakdown(2),
+		getActiveWorkoutPlan(),
+		getWeeklyConsistency(4),
+		getWeeklyVolume(8),
+	]);
 
 	return (
 		<DashboardClientPage
 			initialData={dashboardData}
-			scheduleData={scheduleData}
 			breakdownData={breakdownData}
 			anchorWeekday={activePlan?.anchorWeekday ?? null}
 			programName={activePlan?.name}
+			consistencyData={consistencyData}
+			volumeData={volumeData}
 		/>
 	);
 }

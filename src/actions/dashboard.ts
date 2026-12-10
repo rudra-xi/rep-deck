@@ -12,6 +12,7 @@ import {
 } from "@/db/schema";
 import { type Big4Key, resolveBig4Key } from "@/lib/big4-mapping";
 import { toCapitalized } from "@/lib/to-capitalized";
+import { deriveWeekdayShort } from "@/lib/weekday-anchor";
 
 export interface StrengthTrendDataPoint {
 	date: string;
@@ -488,4 +489,252 @@ export async function getDashboardData() {
 		console.error("Error fetching dashboard data:", error);
 		return null;
 	}
+}
+
+export type ConsistencyStatus = "done" | "missed" | "rest" | "unplanned";
+
+export interface ConsistencyDay {
+	weekIndex: number; // 0 = this week, 1 = last week, …
+	dayIndex: number; // plan day index
+	weekday: string | null; // "Mon" | null for rotation plans
+	label: string; // day label
+	status: ConsistencyStatus;
+}
+
+export interface ConsistencyWeek {
+	weekIndex: number;
+	label: string; // "This", "W-1", …
+	planned: number;
+	completed: number;
+	days: ConsistencyDay[];
+}
+
+export interface WeeklyConsistencyResult {
+	mode: "weekday" | "rotation";
+	weeks: ConsistencyWeek[]; // newest first
+}
+
+function startOfWeek(d: Date): Date {
+	const out = new Date(d);
+	const dow = out.getDay();
+	out.setDate(out.getDate() - (dow === 0 ? 6 : dow - 1));
+	out.setHours(0, 0, 0, 0);
+	return out;
+}
+
+export async function getWeeklyConsistency(
+	weeksBack = 4,
+): Promise<WeeklyConsistencyResult> {
+	const { dbUser } = await getCurrentUser();
+	if (!dbUser) return { mode: "weekday", weeks: [] };
+
+	const [activeProgram] = await db
+		.select()
+		.from(programTemplates)
+		.where(
+			and(
+				eq(programTemplates.userId, dbUser.id),
+				eq(programTemplates.active, true),
+			),
+		)
+		.limit(1);
+
+	if (!activeProgram) return { mode: "weekday", weeks: [] };
+
+	const days = await db
+		.select()
+		.from(programDayTemplates)
+		.where(eq(programDayTemplates.programId, activeProgram.id));
+
+	const windowStart = startOfWeek(new Date());
+	windowStart.setDate(windowStart.getDate() - 7 * (weeksBack - 1));
+
+	const sessions = await db
+		.select({
+			id: workoutSessions.id,
+			date: workoutSessions.date,
+			dayIndex: workoutSessions.dayIndex,
+		})
+		.from(workoutSessions)
+		.where(
+			and(
+				eq(workoutSessions.userId, dbUser.id),
+				gte(workoutSessions.date, windowStart),
+			),
+		);
+
+	const mode: "weekday" | "rotation" =
+		activeProgram.anchorWeekday != null ? "weekday" : "rotation";
+
+	const weeks: ConsistencyWeek[] = [];
+
+	for (let w = 0; w < weeksBack; w++) {
+		// w=0 is the most recent week
+		const weekStart = new Date(windowStart);
+		weekStart.setDate(weekStart.getDate() + 7 * w);
+		const weekEnd = new Date(weekStart);
+		weekEnd.setDate(weekEnd.getDate() + 7);
+
+		const weekSessions = sessions.filter((s) => {
+			const d = new Date(s.date);
+			return d >= weekStart && d < weekEnd;
+		});
+
+		const plannedDays = days.filter((d) => !d.isRestDay);
+
+		const dayStatuses: ConsistencyDay[] = plannedDays.map((day) => {
+			const weekday =
+				mode === "weekday"
+					? deriveWeekdayShort(
+							activeProgram.anchorWeekday,
+							day.dayIndex,
+						)
+					: null;
+
+			const matched = weekSessions.find(
+				(s) => s.dayIndex === day.dayIndex,
+			);
+
+			return {
+				weekIndex: weeksBack - 1 - w,
+				dayIndex: day.dayIndex,
+				weekday,
+				label: day.label,
+				status: matched ? "done" : "missed",
+			};
+		});
+
+		const restDays: ConsistencyDay[] = days
+			.filter((d) => d.isRestDay)
+			.map((day) => ({
+				weekIndex: weeksBack - 1 - w,
+				dayIndex: day.dayIndex,
+				weekday:
+					mode === "weekday"
+						? deriveWeekdayShort(
+								activeProgram.anchorWeekday,
+								day.dayIndex,
+							)
+						: null,
+				label: day.label,
+				status: "rest" as const,
+			}));
+
+		const allDays = [...dayStatuses, ...restDays].sort(
+			(a, b) => a.dayIndex - b.dayIndex,
+		);
+
+		weeks.push({
+			weekIndex: weeksBack - 1 - w,
+			label: w === 0 ? "This" : w === weeksBack - 1 ? `W-${w}` : `W-${w}`,
+			planned: plannedDays.length,
+			completed: dayStatuses.filter((d) => d.status === "done").length,
+			days: allDays,
+		});
+	}
+
+	// newest first
+	weeks.reverse();
+
+	return { mode, weeks };
+}
+
+export interface WeeklyVolumePoint {
+	weekLabel: string; // "Jan 6", "Jan 13", …
+	weekStart: string; // ISO
+	volumeKg: number;
+	sessions: number;
+}
+
+export interface WeeklyVolumeResult {
+	weeks: WeeklyVolumePoint[];
+	plannedSessionsPerWeek: number;
+}
+
+export async function getWeeklyVolume(
+	weeksBack = 8,
+): Promise<WeeklyVolumeResult> {
+	const { dbUser } = await getCurrentUser();
+	if (!dbUser) return { weeks: [], plannedSessionsPerWeek: 0 };
+
+	const [activeProgram] = await db
+		.select({ id: programTemplates.id })
+		.from(programTemplates)
+		.where(
+			and(
+				eq(programTemplates.userId, dbUser.id),
+				eq(programTemplates.active, true),
+			),
+		)
+		.limit(1);
+
+	let plannedSessionsPerWeek = 0;
+	if (activeProgram) {
+		const [{ count }] = await db
+			.select({ count: sql<number>`count(*)` })
+			.from(programDayTemplates)
+			.where(
+				and(
+					eq(programDayTemplates.programId, activeProgram.id),
+					eq(programDayTemplates.isRestDay, false),
+				),
+			);
+		plannedSessionsPerWeek = Number(count ?? 0);
+	}
+
+	const windowStart = startOfWeek(new Date());
+	windowStart.setDate(windowStart.getDate() - 7 * (weeksBack - 1));
+
+	const rows = await db
+		.select({
+			sessionId: workoutSessions.id,
+			date: workoutSessions.date,
+			volume: sql<number>`sum(${workoutSets.weight} * ${workoutSets.reps})`,
+		})
+		.from(workoutSessions)
+		.innerJoin(workoutSets, eq(workoutSets.sessionId, workoutSessions.id))
+		.where(
+			and(
+				eq(workoutSessions.userId, dbUser.id),
+				gte(workoutSessions.date, windowStart),
+			),
+		)
+		.groupBy(workoutSessions.id, workoutSessions.date);
+
+	const buckets = new Map<
+		string,
+		{ volumeKg: number; sessions: number; weekStart: Date }
+	>();
+
+	for (const row of rows) {
+		const ws = startOfWeek(new Date(row.date));
+		const key = ws.toISOString();
+		const bucket = buckets.get(key) ?? {
+			volumeKg: 0,
+			sessions: 0,
+			weekStart: ws,
+		};
+		bucket.volumeKg += Number(row.volume ?? 0);
+		bucket.sessions += 1;
+		buckets.set(key, bucket);
+	}
+
+	const weeks: WeeklyVolumePoint[] = [];
+	for (let w = 0; w < weeksBack; w++) {
+		const ws = new Date(windowStart);
+		ws.setDate(ws.getDate() + 7 * w);
+		const key = ws.toISOString();
+		const bucket = buckets.get(key);
+		weeks.push({
+			weekStart: ws.toISOString(),
+			weekLabel: ws.toLocaleDateString("en-US", {
+				month: "short",
+				day: "numeric",
+			}),
+			volumeKg: Math.round(bucket?.volumeKg ?? 0),
+			sessions: bucket?.sessions ?? 0,
+		});
+	}
+
+	return { weeks, plannedSessionsPerWeek };
 }
