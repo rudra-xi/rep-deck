@@ -6,6 +6,7 @@ import {
 	exerciseTemplates,
 	programDayTemplates,
 	programTemplates,
+	userGoals,
 	users,
 	workoutSessions,
 	workoutSets,
@@ -37,9 +38,11 @@ async function seedUser() {
 
 	await db.insert(users).values({
 		id: SEED_USER_ID,
-		email: "",
+		email: "seed@repdeck.local",
 		name: "Dummy Data",
-		avatarSeed: "",
+		avatarSeed: `thumb-${SEED_USER_ID.slice(0, 8)}`,
+		weightUnit: "kg",
+		measurementUnit: "in",
 	});
 	console.log("✓ User seeded");
 }
@@ -49,15 +52,15 @@ async function seedPrograms() {
 		.delete(programTemplates)
 		.where(eq(programTemplates.userId, SEED_USER_ID));
 
-	// ─── v1 — Hypertrophy Foundation (archived) ─────────────────────────
+	// ─── v1 — Base Builder (archived) ───────────────────────────────────
 	const [v1] = await db
 		.insert(programTemplates)
 		.values({
 			userId: SEED_USER_ID,
-			name: "Hypertrophy Foundation",
+			name: "Base Builder",
 			version: 1,
-			startDate: daysAgo(365),
-			endDate: daysAgo(240),
+			startDate: daysAgo(330),
+			endDate: daysAgo(210),
 			anchorWeekday: 1, // Monday
 			active: false,
 		})
@@ -65,15 +68,15 @@ async function seedPrograms() {
 
 	const [v1d1] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v1.id, dayIndex: 1, label: "Push" })
+		.values({ programId: v1.id, dayIndex: 1, label: "Chest & Shoulders" })
 		.returning();
 	const [v1d2] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v1.id, dayIndex: 2, label: "Pull" })
+		.values({ programId: v1.id, dayIndex: 2, label: "Back & Biceps" })
 		.returning();
 	const [v1d3] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v1.id, dayIndex: 3, label: "Legs" })
+		.values({ programId: v1.id, dayIndex: 3, label: "Legs & Core" })
 		.returning();
 
 	await db.insert(exerciseTemplates).values([
@@ -199,104 +202,44 @@ async function seedPrograms() {
 		},
 	]);
 
-	// ─── v2 — Strength Block (archived) ─────────────────────────────────
+	// ─── v2 — Hypertrophy Focus (archived) ──────────────────────────────
 	const [v2] = await db
 		.insert(programTemplates)
 		.values({
 			userId: SEED_USER_ID,
-			name: "Strength Block",
+			name: "Hypertrophy Focus",
 			version: 2,
-			startDate: daysAgo(240),
-			endDate: daysAgo(120),
-			anchorWeekday: 1, // Monday
+			startDate: daysAgo(210),
+			endDate: daysAgo(90),
+			anchorWeekday: 1,
 			active: false,
 		})
 		.returning();
 
 	const [v2d1] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v2.id, dayIndex: 1, label: "Upper Power" })
+		.values({ programId: v2.id, dayIndex: 1, label: "Push A" })
 		.returning();
 	const [v2d2] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v2.id, dayIndex: 2, label: "Lower Power" })
+		.values({ programId: v2.id, dayIndex: 2, label: "Pull A" })
 		.returning();
 	const [v2d3] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v2.id, dayIndex: 3, label: "Upper Volume" })
+		.values({ programId: v2.id, dayIndex: 3, label: "Legs A" })
 		.returning();
 	const [v2d4] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v2.id, dayIndex: 4, label: "Lower Volume" })
+		.values({ programId: v2.id, dayIndex: 4, label: "Push B" })
+		.returning();
+	const [v2d5] = await db
+		.insert(programDayTemplates)
+		.values({ programId: v2.id, dayIndex: 5, label: "Pull B" })
 		.returning();
 
 	await db.insert(exerciseTemplates).values([
 		{
 			programDayId: v2d1.id,
-			name: "Bench Press",
-			type: "Chest",
-			order: 1,
-			targetSets: 4,
-			targetRepRange: "4-6",
-		},
-		{
-			programDayId: v2d1.id,
-			name: "Barbell Row",
-			type: "Back",
-			order: 2,
-			targetSets: 4,
-			targetRepRange: "5-6",
-		},
-		{
-			programDayId: v2d1.id,
-			name: "Overhead Press",
-			type: "Shoulders",
-			order: 3,
-			targetSets: 4,
-			targetRepRange: "5-6",
-		},
-		{
-			programDayId: v2d1.id,
-			name: "Barbell Curl",
-			type: "Biceps",
-			order: 4,
-			targetSets: 3,
-			targetRepRange: "6-8",
-		},
-		{
-			programDayId: v2d2.id,
-			name: "Barbell Squat",
-			type: "Legs",
-			order: 1,
-			targetSets: 5,
-			targetRepRange: "3-5",
-		},
-		{
-			programDayId: v2d2.id,
-			name: "Deadlift",
-			type: "Back",
-			order: 2,
-			targetSets: 3,
-			targetRepRange: "3-5",
-		},
-		{
-			programDayId: v2d2.id,
-			name: "Leg Press",
-			type: "Legs",
-			order: 3,
-			targetSets: 3,
-			targetRepRange: "6-8",
-		},
-		{
-			programDayId: v2d2.id,
-			name: "Calf Raise",
-			type: "Legs",
-			order: 4,
-			targetSets: 4,
-			targetRepRange: "8-10",
-		},
-		{
-			programDayId: v2d3.id,
 			name: "Incline Bench Press",
 			type: "Chest",
 			order: 1,
@@ -304,75 +247,219 @@ async function seedPrograms() {
 			targetRepRange: "8-10",
 		},
 		{
-			programDayId: v2d3.id,
-			name: "Dumbbell Row",
+			programDayId: v2d1.id,
+			name: "Dumbbell Flyes",
+			type: "Chest",
+			order: 2,
+			targetSets: 3,
+			targetRepRange: "12-15",
+		},
+		{
+			programDayId: v2d1.id,
+			name: "Seated Dumbbell Press",
+			type: "Shoulders",
+			order: 3,
+			targetSets: 4,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v2d1.id,
+			name: "Lateral Raise",
+			type: "Shoulders",
+			order: 4,
+			targetSets: 4,
+			targetRepRange: "15-20",
+		},
+		{
+			programDayId: v2d1.id,
+			name: "Tricep Pushdown",
+			type: "Triceps",
+			order: 5,
+			targetSets: 3,
+			targetRepRange: "12-15",
+		},
+		{
+			programDayId: v2d2.id,
+			name: "Weighted Pull-Up",
+			type: "Back",
+			order: 1,
+			targetSets: 4,
+			targetRepRange: "6-8",
+		},
+		{
+			programDayId: v2d2.id,
+			name: "Cable Row",
 			type: "Back",
 			order: 2,
 			targetSets: 4,
 			targetRepRange: "10-12",
 		},
 		{
-			programDayId: v2d3.id,
-			name: "Lat Pulldown",
+			programDayId: v2d2.id,
+			name: "Dumbbell Row",
 			type: "Back",
 			order: 3,
 			targetSets: 3,
 			targetRepRange: "10-12",
 		},
 		{
-			programDayId: v2d3.id,
+			programDayId: v2d2.id,
+			name: "Hammer Curl",
+			type: "Biceps",
+			order: 4,
+			targetSets: 3,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v2d2.id,
 			name: "Face Pull",
 			type: "Shoulders",
-			order: 4,
+			order: 5,
 			targetSets: 3,
 			targetRepRange: "15-20",
 		},
 		{
-			programDayId: v2d4.id,
-			name: "Romanian Deadlift",
+			programDayId: v2d3.id,
+			name: "Barbell Squat",
 			type: "Legs",
 			order: 1,
 			targetSets: 4,
 			targetRepRange: "8-10",
 		},
 		{
-			programDayId: v2d4.id,
-			name: "Front Squat",
+			programDayId: v2d3.id,
+			name: "Romanian Deadlift",
 			type: "Legs",
 			order: 2,
+			targetSets: 3,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v2d3.id,
+			name: "Leg Press",
+			type: "Legs",
+			order: 3,
+			targetSets: 4,
+			targetRepRange: "12-15",
+		},
+		{
+			programDayId: v2d3.id,
+			name: "Leg Extension",
+			type: "Legs",
+			order: 4,
+			targetSets: 3,
+			targetRepRange: "15-20",
+		},
+		{
+			programDayId: v2d3.id,
+			name: "Calf Raise",
+			type: "Legs",
+			order: 5,
+			targetSets: 4,
+			targetRepRange: "15-20",
+		},
+		{
+			programDayId: v2d4.id,
+			name: "Flat Bench Press",
+			type: "Chest",
+			order: 1,
+			targetSets: 4,
+			targetRepRange: "8-10",
+		},
+		{
+			programDayId: v2d4.id,
+			name: "Cable Flyes",
+			type: "Chest",
+			order: 2,
+			targetSets: 3,
+			targetRepRange: "12-15",
+		},
+		{
+			programDayId: v2d4.id,
+			name: "Overhead Press",
+			type: "Shoulders",
+			order: 3,
 			targetSets: 3,
 			targetRepRange: "8-10",
 		},
 		{
 			programDayId: v2d4.id,
-			name: "Leg Curl",
-			type: "Legs",
+			name: "Dumbbell Lateral Raise",
+			type: "Shoulders",
+			order: 4,
+			targetSets: 4,
+			targetRepRange: "15-20",
+		},
+		{
+			programDayId: v2d4.id,
+			name: "Skull Crushers",
+			type: "Triceps",
+			order: 5,
+			targetSets: 3,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v2d5.id,
+			name: "Lat Pulldown",
+			type: "Back",
+			order: 1,
+			targetSets: 4,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v2d5.id,
+			name: "Barbell Row",
+			type: "Back",
+			order: 2,
+			targetSets: 4,
+			targetRepRange: "8-10",
+		},
+		{
+			programDayId: v2d5.id,
+			name: "Reverse Flyes",
+			type: "Shoulders",
 			order: 3,
+			targetSets: 3,
+			targetRepRange: "15-20",
+		},
+		{
+			programDayId: v2d5.id,
+			name: "Barbell Curl",
+			type: "Biceps",
+			order: 4,
+			targetSets: 4,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v2d5.id,
+			name: "Hanging Leg Raises",
+			type: "Core",
+			order: 5,
 			targetSets: 3,
 			targetRepRange: "12-15",
 		},
 	]);
 
-	// ─── v3 — Power & Peak (active) ─────────────────────────────────────
+	// ─── v3 — Peak Performance (active) ─────────────────────────────────
 	const [v3] = await db
 		.insert(programTemplates)
 		.values({
 			userId: SEED_USER_ID,
-			name: "Power & Peak",
+			name: "Peak Performance",
 			version: 3,
-			startDate: daysAgo(120),
-			anchorWeekday: 1, // Monday — day 1 is Mon, day 2 Tue, day 3 Wed, ...
+			startDate: daysAgo(90),
+			anchorWeekday: 1,
 			active: true,
 		})
 		.returning();
 
 	const [v3d1] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v3.id, dayIndex: 1, label: "Heavy Push" })
+		.values({ programId: v3.id, dayIndex: 1, label: "Max Effort Push" })
 		.returning();
 	const [v3d2] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v3.id, dayIndex: 2, label: "Heavy Pull" })
+		.values({ programId: v3.id, dayIndex: 2, label: "Max Effort Pull" })
 		.returning();
 	const [v3d3] = await db
 		.insert(programDayTemplates)
@@ -380,11 +467,16 @@ async function seedPrograms() {
 		.returning();
 	const [v3d4] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v3.id, dayIndex: 4, label: "Rest" })
+		.values({
+			programId: v3.id,
+			dayIndex: 4,
+			label: "Active Recovery",
+			isRestDay: true,
+		})
 		.returning();
 	const [v3d5] = await db
 		.insert(programDayTemplates)
-		.values({ programId: v3.id, dayIndex: 5, label: "Hypertrophy Push" })
+		.values({ programId: v3.id, dayIndex: 5, label: "Volume Push" })
 		.returning();
 	const [v3d6] = await db
 		.insert(programDayTemplates)
@@ -397,8 +489,8 @@ async function seedPrograms() {
 			name: "Bench Press",
 			type: "Chest",
 			order: 1,
-			targetSets: 4,
-			targetRepRange: "4-6",
+			targetSets: 5,
+			targetRepRange: "3-5",
 		},
 		{
 			programDayId: v3d1.id,
@@ -426,18 +518,18 @@ async function seedPrograms() {
 		},
 		{
 			programDayId: v3d1.id,
-			name: "Barbell Curl",
-			type: "Biceps",
+			name: "Tricep Pushdown",
+			type: "Triceps",
 			order: 5,
 			targetSets: 3,
-			targetRepRange: "8-10",
+			targetRepRange: "10-12",
 		},
 		{
 			programDayId: v3d2.id,
 			name: "Deadlift",
 			type: "Back",
 			order: 1,
-			targetSets: 4,
+			targetSets: 5,
 			targetRepRange: "3-5",
 		},
 		{
@@ -450,9 +542,17 @@ async function seedPrograms() {
 		},
 		{
 			programDayId: v3d2.id,
-			name: "Lat Pulldown",
+			name: "Weighted Pull-Up",
 			type: "Back",
 			order: 3,
+			targetSets: 3,
+			targetRepRange: "6-8",
+		},
+		{
+			programDayId: v3d2.id,
+			name: "Barbell Curl",
+			type: "Biceps",
+			order: 4,
 			targetSets: 3,
 			targetRepRange: "8-10",
 		},
@@ -460,7 +560,7 @@ async function seedPrograms() {
 			programDayId: v3d2.id,
 			name: "Hanging Leg Raises",
 			type: "Core",
-			order: 4,
+			order: 5,
 			targetSets: 3,
 			targetRepRange: "12-15",
 		},
@@ -489,6 +589,14 @@ async function seedPrograms() {
 			targetRepRange: "12-15",
 		},
 		{
+			programDayId: v3d3.id,
+			name: "Leg Curl",
+			type: "Legs",
+			order: 4,
+			targetSets: 3,
+			targetRepRange: "10-12",
+		},
+		{
 			programDayId: v3d5.id,
 			name: "Incline Bench Press",
 			type: "Chest",
@@ -511,6 +619,22 @@ async function seedPrograms() {
 			order: 3,
 			targetSets: 4,
 			targetRepRange: "15-20",
+		},
+		{
+			programDayId: v3d5.id,
+			name: "Hammer Curl",
+			type: "Biceps",
+			order: 4,
+			targetSets: 3,
+			targetRepRange: "10-12",
+		},
+		{
+			programDayId: v3d5.id,
+			name: "Cable Row",
+			type: "Back",
+			order: 5,
+			targetSets: 3,
+			targetRepRange: "12-15",
 		},
 		{
 			programDayId: v3d6.id,
@@ -536,12 +660,20 @@ async function seedPrograms() {
 			targetSets: 4,
 			targetRepRange: "12-15",
 		},
+		{
+			programDayId: v3d6.id,
+			name: "Leg Extension",
+			type: "Legs",
+			order: 4,
+			targetSets: 3,
+			targetRepRange: "12-15",
+		},
 	]);
 
 	console.log("✓ Programs seeded:");
-	console.log("  • v1 — Hypertrophy Foundation (archived, Mon-anchored)");
-	console.log("  • v2 — Strength Block (archived, Mon-anchored)");
-	console.log("  • v3 — Power & Peak (active, Mon-anchored)");
+	console.log("  • v1 — Base Builder (archived, Mon-anchored)");
+	console.log("  • v2 — Hypertrophy Focus (archived, Mon-anchored)");
+	console.log("  • v3 — Peak Performance (active, Mon-anchored)");
 
 	return {
 		v3,
@@ -549,11 +681,15 @@ async function seedPrograms() {
 	};
 }
 
+// `ProgramTemplate` is inferred from the schema; using the type keeps the
+// `seedWorkouts` signature honest without `any`.
+type ProgramRow = typeof programTemplates.$inferSelect;
+
 const LIFT_TARGETS = {
-	squat: { start: 105, end: 148, step: 2.5, jitter: 0.03, deloadEvery: 22 },
-	bench: { start: 75, end: 95, step: 2.5, jitter: 0.03, deloadEvery: 22 },
-	deadlift: { start: 135, end: 175, step: 5, jitter: 0.035, deloadEvery: 20 },
-	ohp: { start: 50, end: 62.5, step: 1.25, jitter: 0.04, deloadEvery: 24 },
+	squat: { start: 95, end: 142.5, step: 2.5, jitter: 0.03, deloadEvery: 20 },
+	bench: { start: 65, end: 92.5, step: 2.5, jitter: 0.035, deloadEvery: 22 },
+	deadlift: { start: 125, end: 180, step: 5, jitter: 0.04, deloadEvery: 18 },
+	ohp: { start: 45, end: 60, step: 1.25, jitter: 0.045, deloadEvery: 24 },
 };
 
 function targetWeight(
@@ -597,32 +733,36 @@ function estimate1RM(weight: number, reps: number): number {
 	return weight * (1 + reps / 30);
 }
 
-async function seedWorkouts(programIds: { v3: any }) {
+async function seedWorkouts(programIds: { v3: ProgramRow }) {
 	await db
 		.delete(workoutSessions)
 		.where(eq(workoutSessions.userId, SEED_USER_ID));
 
-	const TOTAL_SESSIONS = 100;
-	const START_DAYS_AGO = 182;
+	const TOTAL_SESSIONS = 120;
+	const START_DAYS_AGO = 168;
 
 	const dayCycle = [
-		{ dayIndex: 1, label: "Heavy Push" },
-		{ dayIndex: 2, label: "Heavy Pull" },
+		{ dayIndex: 1, label: "Max Effort Push" },
+		{ dayIndex: 2, label: "Max Effort Pull" },
 		{ dayIndex: 3, label: "Squat Focus" },
-		{ dayIndex: 5, label: "Hypertrophy Push" },
+		{ dayIndex: 5, label: "Volume Push" },
 		{ dayIndex: 6, label: "Deadlift Focus" },
 	];
 
-	const setsToInsert: any[] = [];
+	const setsToInsert: (typeof workoutSets.$inferInsert)[] = [];
 	let actualSessions = 0;
 	const liftCounters = { squat: 0, bench: 0, deadlift: 0, ohp: 0 };
 
 	// Running max estimated 1RM per exercise name. This is what drives
-	// real PR detection — the same logic the app's checkIfPR runs on save.
+	// real PR detection — the same semantic the app's checkIfPR *should*
+	// run on save. (Note: `finishWorkoutSession` currently compares every
+	// set in a session against the same pre-session baseline, so all sets
+	// above the old max get flagged. This seed does the correct thing —
+	// update the running max as sets are generated.)
 	const maxE1RMByExercise: Record<string, number> = {};
 
 	for (let i = 0; i < TOTAL_SESSIONS; i++) {
-		const daysBack = Math.floor(START_DAYS_AGO - i * 1.82);
+		const daysBack = Math.floor(START_DAYS_AGO - i * 1.4);
 		if (daysBack < 0) break;
 
 		const cycle = dayCycle[i % dayCycle.length];
@@ -638,15 +778,17 @@ async function seedWorkouts(programIds: { v3: any }) {
 				dayIndex: cycle.dayIndex,
 				date: sessionDate,
 				notes:
-					i % 9 === 0
-						? "Felt strong today. Bar speed was excellent."
-						: i % 14 === 0
-							? "Slight shoulder tightness on OHP — kept RPE in check."
-							: i % 21 === 0
-								? "Hit a new PR on the main lift — everything clicked."
-								: i % 17 === 0
-									? "Tired from poor sleep. Just hit the working weights, no extras."
-									: null,
+					i % 11 === 0
+						? "Everything felt dialed in today. Bar speed was crisp."
+						: i % 15 === 0
+							? "Tight hips going into squats — spent extra time on warm-up."
+							: i % 19 === 0
+								? "New PR on the main lift! Felt like I had more in the tank."
+								: i % 23 === 0
+									? "Short on sleep. Kept volume moderate and called it early."
+									: i % 27 === 0
+										? "Gym was packed — had to adjust rest times. Still got the work in."
+										: null,
 			})
 			.returning();
 
@@ -686,11 +828,10 @@ function generateSetsForDay(
 		deadlift: number;
 		ohp: number;
 	},
-	// Running max e1RM per exercise. Mutated in place as sets are generated.
 	maxE1RMByExercise: Record<string, number>,
 	sessionId: string,
-) {
-	const sets: any[] = [];
+): (typeof workoutSets.$inferInsert)[] {
+	const sets: (typeof workoutSets.$inferInsert)[] = [];
 
 	const pushExercise = (
 		exerciseName: string,
@@ -707,7 +848,6 @@ function generateSetsForDay(
 			if (opts.lift) {
 				const liftIdx = liftCounters[opts.lift];
 				const totalLiftSessions = Math.floor(totalSessions / 5);
-
 				const result = targetWeight(
 					opts.lift,
 					liftIdx,
@@ -716,17 +856,15 @@ function generateSetsForDay(
 				weight = result.weight;
 			} else {
 				const base = opts.baseWeight ?? 20;
-				const progressionStep = 1.25;
-				const steps = Math.floor(sessionIndex / 6);
+				const progressionStep = 1.5;
+				const steps = Math.floor(sessionIndex / 5);
 				weight = base + steps * progressionStep;
 				const jit =
 					(rand(sessionIndex * 5 + exerciseName.length) - 0.5) * 2;
-				weight *= 1 + 0.03 * jit;
+				weight *= 1 + 0.035 * jit;
 				weight = Math.round(weight / 1.25) * 1.25;
 			}
 
-			// Real PR detection: compare this set's e1RM against the
-			// running max for this exercise across all prior sessions.
 			const currentE1RM = estimate1RM(weight, reps);
 			const previousMax = maxE1RMByExercise[exerciseName] ?? 0;
 			const isPR = currentE1RM > previousMax;
@@ -756,28 +894,33 @@ function generateSetsForDay(
 	};
 
 	if (dayIndex === 1) {
-		pushExercise("Bench Press", 4, 5, { lift: "bench" });
+		pushExercise("Bench Press", 5, 4, { lift: "bench" });
 		pushExercise("Overhead Press", 4, 5, { lift: "ohp" });
-		pushExercise("Incline Dumbbell Press", 3, 9, { baseWeight: 30 });
-		pushExercise("Cable Flyes", 3, 13, { baseWeight: 15 });
-		pushExercise("Barbell Curl", 3, 9, { baseWeight: 32 });
+		pushExercise("Incline Dumbbell Press", 3, 9, { baseWeight: 28 });
+		pushExercise("Cable Flyes", 3, 13, { baseWeight: 14 });
+		pushExercise("Tricep Pushdown", 3, 11, { baseWeight: 27 });
 	} else if (dayIndex === 2) {
-		pushExercise("Deadlift", 4, 4, { lift: "deadlift" });
-		pushExercise("Barbell Row", 4, 6, { baseWeight: 70 });
-		pushExercise("Lat Pulldown", 3, 9, { baseWeight: 58 });
+		pushExercise("Deadlift", 5, 4, { lift: "deadlift" });
+		pushExercise("Barbell Row", 4, 6, { baseWeight: 72 });
+		pushExercise("Weighted Pull-Up", 3, 7, { baseWeight: 8 });
+		pushExercise("Barbell Curl", 3, 9, { baseWeight: 34 });
 		pushExercise("Hanging Leg Raises", 3, 14, { baseWeight: 0 });
 	} else if (dayIndex === 3) {
 		pushExercise("Barbell Squat", 5, 4, { lift: "squat" });
-		pushExercise("Romanian Deadlift", 3, 9, { baseWeight: 85 });
-		pushExercise("Lateral Raise", 4, 13, { baseWeight: 12 });
+		pushExercise("Romanian Deadlift", 3, 9, { baseWeight: 88 });
+		pushExercise("Lateral Raise", 4, 13, { baseWeight: 11 });
+		pushExercise("Leg Curl", 3, 11, { baseWeight: 42 });
 	} else if (dayIndex === 5) {
-		pushExercise("Incline Bench Press", 4, 9, { baseWeight: 62 });
-		pushExercise("Dumbbell Row", 4, 11, { baseWeight: 34 });
-		pushExercise("Face Pull", 4, 17, { baseWeight: 25 });
+		pushExercise("Incline Bench Press", 4, 9, { baseWeight: 60 });
+		pushExercise("Dumbbell Row", 4, 11, { baseWeight: 36 });
+		pushExercise("Face Pull", 4, 17, { baseWeight: 24 });
+		pushExercise("Hammer Curl", 3, 11, { baseWeight: 16 });
+		pushExercise("Cable Row", 3, 13, { baseWeight: 52 });
 	} else if (dayIndex === 6) {
-		pushExercise("Front Squat", 4, 7, { baseWeight: 78 });
-		pushExercise("Leg Press", 3, 11, { baseWeight: 165 });
-		pushExercise("Calf Raise", 4, 13, { baseWeight: 62 });
+		pushExercise("Front Squat", 4, 7, { baseWeight: 76 });
+		pushExercise("Leg Press", 3, 11, { baseWeight: 170 });
+		pushExercise("Calf Raise", 4, 13, { baseWeight: 64 });
+		pushExercise("Leg Extension", 3, 13, { baseWeight: 48 });
 	}
 
 	return sets;
@@ -788,9 +931,9 @@ async function seedMeasurements() {
 		.delete(bodyMeasurements)
 		.where(eq(bodyMeasurements.userId, SEED_USER_ID));
 
-	const entries: any[] = [];
-	const WEEKS = 26;
-	const START_DAYS_AGO = 182;
+	const entries: (typeof bodyMeasurements.$inferInsert)[] = [];
+	const WEEKS = 24;
+	const START_DAYS_AGO = 168;
 
 	for (let w = 0; w <= WEEKS; w++) {
 		const daysBack = START_DAYS_AGO - w * 7;
@@ -798,40 +941,40 @@ async function seedMeasurements() {
 
 		const progress = w / WEEKS;
 
-		const weightNoise = (rand(w * 3 + 1) - 0.5) * 0.6;
-		const weightKg = 78 - progress * 4 + weightNoise;
+		const weightNoise = (rand(w * 3 + 1) - 0.5) * 0.5;
+		const weightKg = 82 - progress * 6 + weightNoise;
 
-		const bfNoise = (rand(w * 5 + 3) - 0.5) * 0.4;
-		const bodyFatPercent = 18 - progress * 5 + bfNoise;
+		const bfNoise = (rand(w * 5 + 3) - 0.5) * 0.35;
+		const bodyFatPercent = 20 - progress * 6.5 + bfNoise;
 
-		const noise = () => (rand(w * 7 + 11) - 0.5) * 0.2;
+		const noise = () => (rand(w * 7 + 11) - 0.5) * 0.18;
 
 		entries.push({
 			userId: SEED_USER_ID,
 			date: daysAgo(daysBack, 7 + (w % 2), (w * 17) % 40),
 			weightKg: Number(weightKg.toFixed(1)),
 			bodyFatPercent: Number(bodyFatPercent.toFixed(1)),
-			armsIn: Number((14.8 + progress * 1.2 + noise() * 0.3).toFixed(2)),
+			armsIn: Number((15.2 + progress * 1.4 + noise() * 0.3).toFixed(2)),
 			forearmsIn: Number(
-				(12.2 + progress * 0.6 + noise() * 0.2).toFixed(2),
+				(12.5 + progress * 0.7 + noise() * 0.2).toFixed(2),
 			),
 			thighsIn: Number(
-				(22.0 + progress * 1.5 + noise() * 0.4).toFixed(2),
+				(23.0 + progress * 1.8 + noise() * 0.4).toFixed(2),
 			),
-			chestIn: Number((39.5 + progress * 1.0 + noise() * 0.3).toFixed(2)),
+			chestIn: Number((40.2 + progress * 1.3 + noise() * 0.3).toFixed(2)),
 			waistIn: Number(
-				(33.0 - progress * 1.2 + noise() * 0.25).toFixed(2),
+				(34.5 - progress * 1.8 + noise() * 0.25).toFixed(2),
 			),
-			hipsIn: Number((37.5 - progress * 0.5 + noise() * 0.2).toFixed(2)),
+			hipsIn: Number((38.2 - progress * 0.7 + noise() * 0.2).toFixed(2)),
 			notes:
 				w === 0
-					? "Starting measurements for this block."
-					: w % 9 === 0
-						? "Morning weigh-in, fasted state."
-						: w % 13 === 0
-							? "Waist coming down — cut is on track."
-							: w % 20 === 0
-								? "Trained fasted this morning, felt light."
+					? "Baseline measurements. Time to get after it."
+					: w % 8 === 0
+						? "Morning check-in, fasted. Feeling leaner."
+						: w % 12 === 0
+							? "Waist is tightening up — abs starting to peek through."
+							: w % 18 === 0
+								? "Clothes fitting differently. Good progress this block."
 								: null,
 		});
 	}
@@ -840,29 +983,94 @@ async function seedMeasurements() {
 	console.log(`✓ Measurements seeded (${entries.length} entries)`);
 }
 
-async function seed() {
-	console.log("\n🌱 Seeding 6 months of realistic photoshoot data...\n");
+// ─── Goals ─────────────────────────────────────────────────────────────
+//
+// Sample goals matching the seeded data:
+//   - Bench e1RM started around 65 kg, peaked near 92.5 kg. A target of
+//     100 kg is ambitious but realistic.
+//   - Deadlift e1RM went 125 → 180 kg. A 185 kg target is close.
+//   - Bodyweight went 82 → 76 kg over 24 weeks. A "cut to 74 kg" goal
+//     is a continuation of the same trend.
+//
+// We intentionally *don't* set `completedAt` — the goal tracker should
+// show these as active so the Progress page has something to render.
+// The bench goal will look "on track" (progress ~70%), the deadlift goal
+// will be ~90% done, and the bodyweight goal will be ~66% of the way to
+// its 6 kg drop target.
+async function seedGoals() {
+	await db.delete(userGoals).where(eq(userGoals.userId, SEED_USER_ID));
 
+	const entries: (typeof userGoals.$inferInsert)[] = [
+		{
+			userId: SEED_USER_ID,
+			title: "Bench 100 kg",
+			targetType: "lift",
+			liftKey: "bench",
+			startingValue: 65,
+			targetValue: 100,
+			direction: "increase",
+			targetDate: daysAgo(-30), // 30 days from now
+		},
+		{
+			userId: SEED_USER_ID,
+			title: "Deadlift 185 kg",
+			targetType: "lift",
+			liftKey: "deadlift",
+			startingValue: 125,
+			targetValue: 185,
+			direction: "increase",
+			targetDate: daysAgo(-60),
+		},
+		{
+			userId: SEED_USER_ID,
+			title: "Cut to 74 kg",
+			targetType: "bodyweight",
+			liftKey: null,
+			startingValue: 82,
+			targetValue: 74,
+			direction: "decrease",
+			targetDate: daysAgo(-90),
+		},
+	];
+
+	await db.insert(userGoals).values(entries);
+	console.log(`✓ Goals seeded (${entries.length} entries)`);
+}
+
+async function seed() {
+	console.log("\n🌱 Seeding fresh photoshoot data...\n");
+
+	// `seedUser` cascades — deleting the user row wipes goals, sessions,
+	// sets, programs, and measurements via ON DELETE CASCADE. The explicit
+	// deletes in each seeder are belt-and-braces so a partial re-run
+	// doesn't leave orphaned rows.
 	await seedUser();
 	const programIds = await seedPrograms();
 	await seedWorkouts(programIds);
 	await seedMeasurements();
+	await seedGoals();
 
 	console.log("\n✅ Done!\n");
 	console.log("Programs:");
-	console.log("  v1 — Hypertrophy Foundation  (archived, Mon-anchored)");
-	console.log("  v2 — Strength Block           (archived, Mon-anchored)");
-	console.log("  v3 — Power & Peak             (active, Mon-anchored)\n");
+	console.log("  v1 — Base Builder          (archived, Mon-anchored)");
+	console.log("  v2 — Hypertrophy Focus     (archived, Mon-anchored)");
+	console.log("  v3 — Peak Performance      (active, Mon-anchored)\n");
 	console.log("Lift anchors (with deloads + jitter):");
-	console.log("  • Squat:    105 kg → 148 kg");
-	console.log("  • Bench:     75 kg →  95 kg");
-	console.log("  • Deadlift: 135 kg → 175 kg");
-	console.log("  • OHP:       50 kg → 62.5 kg");
-	console.log("  • Weight:    78 kg →  74 kg (±0.3 noise)");
-	console.log("  • Body fat:  18% →  13%\n");
+	console.log("  • Squat:     95 kg → 142.5 kg");
+	console.log("  • Bench:     65 kg →  92.5 kg");
+	console.log("  • Deadlift: 125 kg → 180 kg");
+	console.log("  • OHP:       45 kg →  60 kg");
+	console.log("  • Weight:    82 kg →  76 kg (±0.25 noise)");
+	console.log("  • Body fat:  20% →  13.5%\n");
+	console.log("Goals:");
+	console.log("  • Bench 100 kg       (active, ~70% complete)");
+	console.log("  • Deadlift 185 kg    (active, ~90% complete)");
+	console.log("  • Cut to 74 kg       (active, ~66% complete)\n");
 	console.log("PR detection:");
-	console.log("  • Computed from real e1RM comparisons (Epley)");
-	console.log("  • Matches the app's checkIfPR logic\n");
+	console.log("  • Computed from running-max e1RM (Epley) per exercise");
+	console.log("  • Note: the seed does this correctly; `checkIfPR` in");
+	console.log("    actions/workout.ts still flags all sets above the");
+	console.log("    pre-session max, which is a separate bug to fix.\n");
 
 	process.exit(0);
 }
