@@ -4,6 +4,7 @@ import type { ProgramTemplate } from "./programTemplates";
 
 export * from "./bodyMeasurements";
 export * from "./exerciseTemplates";
+export * from "./goals";
 export * from "./programDayTemplates";
 export * from "./programTemplates";
 export * from "./users";

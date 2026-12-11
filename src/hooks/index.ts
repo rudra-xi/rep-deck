@@ -26,6 +26,7 @@ import { useMediaQuery } from "./plans-hook/use-media-query";
 
 import { useAllMeasurements } from "./progress-hook/use-all-measurements";
 import { useBodyMetrics } from "./progress-hook/use-body-metrics";
+import { useGoals } from "./progress-hook/use-goals";
 import { useLiftDetails } from "./progress-hook/use-lift-details";
 import { useSessionHistory } from "./progress-hook/use-session-history";
 import { useStrengthOverview } from "./progress-hook/use-strength-overview";
@@ -50,6 +51,7 @@ export {
 	useExercisePerformance,
 	useWorkoutSession,
 	useMediaQuery,
+	useGoals,
 	useChallenge,
 	useStrengthChart,
 	useDashboardData,
