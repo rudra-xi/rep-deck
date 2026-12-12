@@ -51,3 +51,48 @@ export interface MeasurementPoint {
 	waist: number | null;
 	hips: number | null;
 }
+
+export interface WeeklyRadarData {
+	weekLabel: string;
+	sessions: number;
+	target: number;
+}
+
+export type HeatmapDayStatus = "trained" | "rest" | "skipped" | "future";
+
+export interface ScheduleHeatmapDay {
+	date: string;
+	status: HeatmapDayStatus;
+	sessionsCount: number;
+	scheduledDayLabel?: string;
+}
+
+export interface PlanDaySessionSummary {
+	id: string;
+	date: string; // formatted "MMM d, yyyy"
+	rawDate: string; // ISO for sorting/clicking
+	topSet: {
+		exerciseName: string;
+		weightKg: number;
+		reps: number;
+	} | null;
+	totalVolumeKg: number;
+	prCount: number;
+	notes: string | null;
+}
+
+export interface PlanDayBreakdown {
+	dayIndex: number;
+	label: string;
+	isRestDay: boolean;
+	sessionCount: number;
+	lastTrainedAt: string | null; // formatted
+	lastTrainedDaysAgo: number | null;
+	bestLift: {
+		exerciseName: string;
+		weightKg: number;
+		reps: number;
+	} | null;
+	averageVolumeKg: number;
+	recentSessions: PlanDaySessionSummary[];
+}
