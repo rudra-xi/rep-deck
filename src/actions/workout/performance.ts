@@ -7,8 +7,8 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
-import type { ExercisePerformanceSummary } from "@/types/workout-log";
+import { toCapitalized } from "@/lib";
+import type { ExercisePerformanceSummary } from "@/types";
 
 export async function getExercisePerformanceHistory(
 	exerciseName: string,

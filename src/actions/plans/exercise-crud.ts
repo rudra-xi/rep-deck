@@ -7,7 +7,7 @@ import {
 	programDayTemplates,
 	programTemplates,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { toCapitalized } from "@/lib";
 import { purgePlansCache, requireAuth } from "./cache";
 
 export async function addExerciseToDay(data: {

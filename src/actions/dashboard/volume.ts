@@ -9,8 +9,8 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import type { WeeklyVolumePoint, WeeklyVolumeResult } from "@/types/dashboard";
-import { startOfWeek } from "@/lib/start-of-week";
+import { startOfWeek } from "@/lib";
+import type { WeeklyVolumePoint, WeeklyVolumeResult } from "@/types";
 
 export async function getWeeklyVolume(
 	weeksBack = 8,

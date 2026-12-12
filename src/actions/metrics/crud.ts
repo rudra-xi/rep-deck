@@ -9,8 +9,8 @@ import { bodyMeasurements } from "@/db/schema";
 import {
 	parseMeasurementToIn,
 	parseWeightToKg,
-} from "@/lib/units";
-import type { MeasurementFormData } from "@/types/metrics";
+} from "@/lib";
+import type { MeasurementFormData } from "@/types";
 
 export async function createMeasurement(formData: MeasurementFormData) {
 	try {

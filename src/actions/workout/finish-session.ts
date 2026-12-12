@@ -9,8 +9,7 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
-import { parseWeightToKg } from "@/lib/units";
+import { parseWeightToKg, toCapitalized } from "@/lib";
 import { checkIfPR } from "./check-pr";
 
 export async function finishWorkoutSession(data: {

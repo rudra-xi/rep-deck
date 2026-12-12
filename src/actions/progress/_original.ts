@@ -11,8 +11,7 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { type Big4Key, resolveBig4Key } from "@/lib/big4-mapping";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { type Big4Key, resolveBig4Key, toCapitalized } from "@/lib";
 import type { StrengthOverviewPoint } from "@/types";
 
 const calculateEpley1RM = (weight: number, reps: number) => {

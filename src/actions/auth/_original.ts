@@ -7,7 +7,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { toCapitalized } from "@/lib";
 import { createClient } from "@/utils/supabase/server";
 
 function generateDefaultAvatarSeed(identifier: string) {

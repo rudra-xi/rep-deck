@@ -10,8 +10,7 @@ import {
 	programDayTemplates,
 	programTemplates,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
-import { isValidWeekday } from "@/lib/weekday-anchor";
+import { isValidWeekday, toCapitalized } from "@/lib";
 
 async function requireAuth() {
 	const { supabaseUser } = await getCurrentUser();

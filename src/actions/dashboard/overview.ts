@@ -11,9 +11,8 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { type Big4Key, resolveBig4Key } from "@/lib/big4-mapping";
-import { toCapitalized } from "@/lib/to-capitalized";
-import type { KpiTrendShape } from "@/types/dashboard";
+import { type Big4Key, resolveBig4Key, toCapitalized } from "@/lib";
+import type { KpiTrendShape } from "@/types";
 
 export async function getDashboardData() {
 	try {

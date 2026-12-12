@@ -9,7 +9,7 @@ import { bodyMeasurements } from "@/db/schema";
 import {
 	formatMeasurement,
 	formatWeight,
-} from "@/lib/units";
+} from "@/lib";
 
 export async function getMetricsData(timeRange: "3M" | "6M" | "1Y" = "3M") {
 	try {

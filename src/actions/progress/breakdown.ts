@@ -9,7 +9,7 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { toCapitalized } from "@/lib";
 import type { PlanDayBreakdown, PlanDaySessionSummary } from "@/types";
 
 export async function getPlanDayBreakdown(

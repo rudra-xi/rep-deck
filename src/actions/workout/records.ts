@@ -7,7 +7,7 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { toCapitalized } from "@/lib";
 
 export async function getPersonalRecords(exerciseName: string) {
 	try {

@@ -3,7 +3,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { toCapitalized } from "@/lib";
 import { createClient } from "@/utils/supabase/server";
 
 export async function generateDefaultAvatarSeed(identifier: string) {

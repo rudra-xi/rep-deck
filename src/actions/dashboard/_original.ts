@@ -10,9 +10,7 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { type Big4Key, resolveBig4Key } from "@/lib/big4-mapping";
-import { toCapitalized } from "@/lib/to-capitalized";
-import { deriveWeekdayShort } from "@/lib/weekday-anchor";
+import { type Big4Key, deriveWeekdayShort, resolveBig4Key, toCapitalized } from "@/lib";
 
 export interface StrengthTrendDataPoint {
 	date: string;

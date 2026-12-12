@@ -8,13 +8,12 @@ import {
 	programTemplates,
 	workoutSessions,
 } from "@/db/schema";
-import { startOfWeek } from "@/lib/start-of-week";
-import { deriveWeekdayShort } from "@/lib/weekday-anchor";
+import { deriveWeekdayShort, startOfWeek } from "@/lib";
 import type {
 	ConsistencyDay,
 	ConsistencyWeek,
 	WeeklyConsistencyResult,
-} from "@/types/dashboard";
+} from "@/types";
 
 export async function getWeeklyConsistency(
 	weeksBack = 4,

@@ -12,9 +12,8 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
-import { parseWeightToKg } from "@/lib/units";
-import type { ExercisePerformanceSummary } from "@/types/workout-log";
+import { parseWeightToKg, toCapitalized } from "@/lib";
+import type { ExercisePerformanceSummary } from "@/types";
 
 async function checkIfPR(
 	userId: string,

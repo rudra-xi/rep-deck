@@ -10,13 +10,13 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { type Big4Key, resolveBig4Key } from "@/lib/big4-mapping";
+import { type Big4Key, resolveBig4Key } from "@/lib";
 import type {
 	Goal,
 	GoalDirection,
 	GoalTargetType,
 	GoalWithProgress,
-} from "@/types/goals";
+} from "@/types";
 
 async function requireAuth() {
 	const { dbUser } = await getCurrentUser();

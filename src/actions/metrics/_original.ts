@@ -12,7 +12,7 @@ import {
 	formatWeight,
 	parseMeasurementToIn,
 	parseWeightToKg,
-} from "@/lib/units";
+} from "@/lib";
 
 export interface MeasurementFormData {
 	date: Date;

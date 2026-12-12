@@ -10,7 +10,7 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { toCapitalized } from "@/lib/to-capitalized";
+import { toCapitalized } from "@/lib";
 
 export async function getRecentSessions(limit = 5) {
 	try {
