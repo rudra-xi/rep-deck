@@ -20,6 +20,7 @@ Rep Deck is a strength-training tracker built for lifters who care about raw pro
 - **Drag-to-Reorder** — Exercises within a day can be reordered by dragging the handle. Optimistic UI applies the change instantly; a single transaction persists the new order. The workout log reads this order and renders accordingly.
 - **Progress Analytics** — Recharts-powered views for estimated 1RM across the Big 4 (Squat, Bench, Deadlift, OHP), per-lift working weight vs. estimated 1RM, upper/lower body measurement trends, session volume, and weekly training distribution.
 - **Body Metrics** — Bodyweight, body fat %, and six tape measurements. All values normalized to kg/inches at rest, converted to the user's preference on read.
+- **Goal Tracking** — Set a target for any Big 4 lift or for bodyweight. Each goal shows current progress, a least-squares weekly pace, and an estimated weeks-to-goal (`computePace` / `etaWeeks` in `src/lib/goal-pace.ts`). Goals are stored in the `user_goals` table.
 - **Data Quality Scoring** — Logging frequency is tracked per user; stale intervals and inconsistent spacing surface as warnings on the metrics page instead of silently skewing trendlines.
 - **Live PR Detection** — Per-set estimated 1RM is computed client-side (`wouldBePR`) for live feedback during entry, and again server-side (`checkIfPR`) on save. PRs are persisted as an `isPR` boolean on the set row and surfaced inline.
 - **8 Hand-Crafted Themes** — Green, Wheat, Rose Pine, Catppuccin, Mocha, Orchid, Frost, and Lime. Switching is instant and persisted via `next-themes`.
@@ -44,7 +45,7 @@ Rep Deck is a strength-training tracker built for lifters who care about raw pro
 ### UI & Styling
 
 - ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-%2338B2AC.svg?logo=tailwind-css&logoColor=white) — CSS-first config (`@theme` inline) plus a custom `utilities.css` layer of flex shorthand and preset utilities (`fcard-flat`, `ficon-box`, `main-padding`).
-- ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000?logo=shadcnui&logoColor=fff) — Headless primitives under `src/components/ui/`, styled with CVA + Tailwind.
+- ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000?logo=shadcnui&logoColor=fff) — Headless primitives under `src/components/ui/`, built on `@base-ui/react` and styled with CVA + Tailwind.
 - ![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=flat&logo=recharts&logoColor=white) — Composable line, bar, composed, and radar charts.
 - ![Phosphor Icons](https://img.shields.io/badge/Phosphor%20Icons-3C402B?logo=phosphoricons&logoColor=fff) — `@phosphor-icons/react`, weight-controlled (`bold` / `fill` / `duotone`).
 - **Zalando Sans** — Loaded via `next/font/google`, self-hosted at build time. Geometric and neutral, matches the flat brutalist identity.
@@ -65,8 +66,12 @@ rep-deck/
 │   ├── app/                      # Next.js App Router
 │   │   ├── (extra)/              # Public pages (privacy, terms)
 │   │   ├── (user)/               # Authenticated shell: dashboard, workout-log, metrics, plans, progress, account
-│   │   └── auth/                 # OAuth callback + session routes
-│   ├── actions/                  # Server Actions (auth, account, workout, plans, metrics, dashboard, progress)
+│   │   ├── api/                  # Route handlers: auth/google (OAuth start), user (session check)
+│   │   ├── auth/callback/        # OAuth code exchange + user sync
+│   │   ├── page.tsx              # Public landing page
+│   │   └── *.css                 # globals.css, themes.css, utilities.css
+│   ├── proxy.ts                  # Session refresh (Next middleware)
+│   ├── actions/                  # Server Actions (auth, account, workout, plans, metrics, dashboard, progress, goals), one folder per domain
 │   ├── assets/                   # Static images and media
 │   ├── components/
 │   │   ├── @account/             # Feature components, one folder per surface
@@ -75,34 +80,39 @@ rep-deck/
 │   │   ├── @dashboard/
 │   │   ├── @landing/
 │   │   ├── @metrics/
-│   │   ├── @plan-dialogs/
-│   │   ├── @plans/
+│   │   ├── @plans/               # Includes @plans/@plan-dialogs/ (aliased as @/plan-dialogs)
 │   │   ├── @progress/
 │   │   ├── @workout-log/
 │   │   └── ui/                   # Design-system primitives
-│   ├── constants/                # Preset exercises, rep ranges, copy, navigation, roadmap
+│   ├── constants/                # Preset exercises, copy, navigation, roadmap
 │   │   ├── index.ts              # Barrel export
 │   │   ├── challenges.ts
 │   │   ├── exercises.ts
+│   │   ├── heatmap.ts            # Heatmap labels and status styles
 │   │   ├── landing.ts
 │   │   ├── navigation.ts
-│   │   └── roadmap.ts            # Versions, roadmap items, status meta
+│   │   └── roadmap.ts            # CURRENT_VERSION, roadmap items, status meta
 │   ├── db/
 │   │   ├── index.ts              # Singleton Drizzle client
 │   │   ├── schema/               # Table definitions, one file per table
 │   │   └── seed.ts               # Dev data generator
-│   ├── hooks/                    # Custom hooks, grouped by feature (-hook/)
-│   ├── lib/                      # Pure utilities + shared context providers
+│   ├── hooks/                    # Custom hooks, grouped by feature (-hook/); most are re-exported from index.ts
+│   ├── lib/                      # Pure utilities + shared helpers (barrel at index.ts)
 │   │   ├── units.ts              # Unit conversion (kg ↔ lb, in ↔ cm)
+│   │   ├── env.ts                # Supabase URL + anon key, read at import time
 │   │   ├── weekday-anchor.ts     # Plan anchoring derivation helpers
 │   │   ├── big4-mapping.ts       # Canonical Big 4 exercise name resolution
+│   │   ├── goal-pace.ts          # Goal pace + ETA math
+│   │   ├── roadmap.ts            # Roadmap read helpers
 │   │   ├── contact.ts            # Mailto builders
 │   │   ├── storage.ts            # localStorage draft persistence
 │   │   └── utils.ts
-│   ├── types/                    # Shared TS types
+│   ├── types/                    # Shared TS types (barrel at index.ts)
 │   └── utils/
 │       ├── dicebear/             # Avatar generation per theme
-│       └── supabase/             # Browser, server, and middleware Supabase clients
+│       └── supabase/             # Client, server, and proxy Supabase clients
+├── public/                       # Static assets (preview.png, og-image.jpg, screenshots/)
+├── supabase/config.toml          # Local Supabase CLI config (site_url 127.0.0.1:3000)
 ├── drizzle.config.ts             # Drizzle Kit config (reads DIRECT_URL)
 ├── biome.json                    # Lint + format rules
 ├── next.config.ts                # Next config (React Compiler on)
@@ -124,7 +134,7 @@ rep-deck/
    `workoutSessions.date` is not a DB default — it's a required field passed from the client. This lets users backdate a missed session without the app silently rewriting history. A separate `createdAt` column records when the row was entered, providing a tiebreak for same-day sessions. If the plan is anchored and the selected date maps to a specific day, the day selector syncs automatically; if the user overrides the day, the override sticks until the date changes.
 
 3. **Versioned Program Templates**
-   Duplicating a program creates a new `programTemplates` row with an incremented version and deep-copies the full day/exercise tree. Deleting a program uses `ON DELETE SET NULL` on `workoutSessions.programId`, so completed logs survive even if their source template is removed. In-place editing of a running template is currently supported; fork-on-edit immutability is a v0.4.0 roadmap item.
+   Duplicating a program creates a new `programTemplates` row with an incremented version and deep-copies the full day/exercise tree. Deleting a program uses `ON DELETE SET NULL` on `workoutSessions.programId`, so completed logs survive even if their source template is removed. In-place editing of a running template is currently supported; all other edits still mutate the existing row, so fork-on-edit immutability is a planned item, not current behavior.
 
 4. **Exercise Ordering Without Mutating History**
    `exerciseTemplates.order` is the display order within a day. Reordering writes contiguous `1..N` positions in a single transaction. The workout log reads the plan and renders in that order; history reads from `workoutSets` and is unaffected. Because the reorder is an `UPDATE` (not delete-and-insert), `templateId` references stay stable and no cascade fires.
@@ -246,11 +256,13 @@ Current version: **v0.3.0 — Program Flexibility**
    NEXT_PUBLIC_APP_URL="http://localhost:3000"
 
    # Optional — required only for the seed script
-   # Must match an existing row in `users.id` (Supabase auth UUID)
+   # Your Supabase auth user UUID. The script deletes and re-inserts this row.
    SEED_USER_ID="<your-supabase-auth-user-uuid>"
    ```
 
    > `DATABASE_URL` (pooler) is used at runtime to avoid connection exhaustion in serverless. `DIRECT_URL` (direct) is used by Drizzle Kit for migrations — DDL does not survive connection pooling.
+
+   > **Local Supabase instead of the cloud.** `supabase/config.toml` is set up for the Supabase CLI: `project_id = "rep-deck"`, Postgres on `54322`, API on `54321`, and the auth site URL is `http://127.0.0.1:3000`. Run `supabase start`, then point `DATABASE_URL` / `DIRECT_URL` at `localhost:54322`.
 
 4. **Initialize the database**
 
@@ -259,10 +271,11 @@ Current version: **v0.3.0 — Program Flexibility**
    bunx drizzle-kit push
 
    # (Optional) Seed ~6 months of sample data:
-   #   ~100 workout sessions with realistic progression
-   #   26 weekly body measurements
+   #   up to 120 workout sessions with realistic progression + PR flags
+   #   24 weekly body measurements
    #   3 versioned programs (v1 + v2 archived, v3 active)
-   # Requires SEED_USER_ID to be set and the user to already exist.
+   #   3 goals (squat, bench, bodyweight)
+   # Requires SEED_USER_ID to be set; the script creates that user row itself.
    bun src/db/seed.ts
    ```
 
@@ -317,7 +330,7 @@ Rep Deck authenticates via Supabase, which brokers Google OAuth. If you're deplo
 | **Format**  | `bun run format`        | Auto-format via Biome                      |
 | **Fix**     | `bun run check:fix`     | Automated lint fixes + formatting          |
 | **DB Push** | `bunx drizzle-kit push` | Apply schema to `DIRECT_URL`               |
-| **DB Seed** | `bun src/db/seed.ts`    | Seed ~6 months of sample data              |
+| **DB Seed** | `bun src/db/seed.ts`    | Seed ~6 months of sample data (needs `SEED_USER_ID`) |
 
 ---
 
