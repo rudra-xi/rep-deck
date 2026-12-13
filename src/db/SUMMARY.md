@@ -4,11 +4,15 @@ Drizzle ORM setup + Postgres client. Owns the data layer.
 
 ## Files
 
-- `index.ts` — exports the singleton `db` client (postgres-js driver)
-  and re-exports everything from `./schema`.
+- `index.ts` — creates the singleton `db` client (postgres-js driver),
+  also exports the raw `client`, and re-exports everything from
+  `./schema`. Throws at import time if `DATABASE_URL` is missing.
 - `schema/` — table definitions, see `schema/SUMMARY.md`.
-- `seed.ts` — dev-only sample data seeder. Generates 6 months of
-  realistic workout history, programs (v1–v3), and body measurements.
+- `seed.ts` — dev-only sample data seeder. Needs `SEED_USER_ID` in the
+  env. Wipes and re-creates one user, 3 program versions (v1 and v2
+  archived, v3 active), up to 120 workout sessions over ~168 days (5-day
+  cycle) with sets and PR flags, 24 weekly body measurements, and 3
+  goals.
 
 ## Connection Strategy
 
