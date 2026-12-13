@@ -18,8 +18,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { deriveWeekdayShort } from "@/lib/weekday-anchor";
+import { cn, deriveWeekdayShort } from "@/lib";
 import { Badge } from "../ui/badge";
 
 interface ProgramDay {

@@ -6,8 +6,7 @@ import { DotsSixVerticalIcon } from "@phosphor-icons/react";
 import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { ExerciseTemplate } from "@/db/schema";
-import { formatTargetReps } from "@/lib/format-target-reps";
-import { cn } from "@/lib/utils";
+import { cn, formatTargetReps } from "@/lib";
 import { DeleteExerciseDialog, EditExerciseDialog } from "@/plan-dialogs";
 
 interface SortableExerciseRowProps {

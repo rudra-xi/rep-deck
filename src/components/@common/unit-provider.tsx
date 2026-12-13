@@ -14,7 +14,7 @@ import {
 	WEIGHT_UNIT_FULL,
 	WEIGHT_UNIT_LABEL,
 	type WeightUnit,
-} from "@/lib/units";
+} from "@/lib";
 import type { UserPreferences } from "@/types";
 
 interface UnitContextValue {

@@ -10,7 +10,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Metrics, Plans, Progress, Workout } from "@/assets/image";
 import { showcaseTabs } from "@/constants";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 const tabIconMap: Record<string, React.ElementType> = {
 	log: ClipboardTextIcon,

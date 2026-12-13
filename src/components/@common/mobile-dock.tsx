@@ -11,7 +11,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useHideOnScroll } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 const DOCK_ITEMS = [
 	{ id: "dashboard", href: "/dashboard", label: "Home", icon: HouseIcon },

@@ -35,8 +35,7 @@ import {
 } from "@/components/ui/select";
 import type { PlanWithStructure } from "@/db/schema";
 import { useDialog } from "@/hooks";
-import { cn } from "@/lib/utils";
-import { WEEKDAY_NAMES } from "@/lib/weekday-anchor";
+import { cn, WEEKDAY_NAMES } from "@/lib";
 
 const NO_ANCHOR = "none";
 

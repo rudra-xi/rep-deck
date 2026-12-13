@@ -12,7 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuickStats } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { QuickStatsSkeleton } from "@/skeletons";
 
 const iconMap = {

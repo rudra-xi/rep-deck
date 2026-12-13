@@ -32,9 +32,9 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/components/ui/empty";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { ChartCardSkeleton } from "@/skeletons";
-import type { MeasurementPoint } from "@/types/progress";
+import type { MeasurementPoint } from "@/types";
 
 const UPPER_METRICS = ["arms", "forearms", "chest"] as const;
 

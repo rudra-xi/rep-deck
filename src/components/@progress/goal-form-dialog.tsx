@@ -20,12 +20,12 @@ import {
 } from "@/components/ui/select";
 import { PRESET_EXERCISES } from "@/constants"; // not used — lift options below
 import { useGoals } from "@/hooks";
-import type { Big4Key } from "@/lib/big4-mapping";
+import type { Big4Key } from "@/lib";
 import type {
 	GoalDirection,
 	GoalTargetType,
 	GoalWithProgress,
-} from "@/types/goals";
+} from "@/types";
 
 const LIFT_OPTIONS: { value: Big4Key; label: string }[] = [
 	{ value: "bench", label: "Bench Press" },

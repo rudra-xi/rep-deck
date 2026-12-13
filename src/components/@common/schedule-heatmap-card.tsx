@@ -2,9 +2,9 @@
 
 import { CalendarDotsIcon } from "@phosphor-icons/react";
 import Link from "next/link";
-import type { ScheduleHeatmapDay } from "@/actions/progress";
 import { CardsHeader } from "@/common";
 import { Card, CardContent } from "@/components/ui/card";
+import type { ScheduleHeatmapDay } from "@/types";
 import { Button } from "../ui/button";
 import {
 	Empty,

@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { usePreferences } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import type { UserPreferences } from "@/types";
 
 interface PreferencesSectionProps {

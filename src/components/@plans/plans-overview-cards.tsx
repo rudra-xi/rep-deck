@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import type { PlanWithStructure } from "@/db/schema";
-import { WEEKDAY_NAMES } from "@/lib/weekday-anchor";
+import { WEEKDAY_NAMES } from "@/lib";
 import {
 	CreatePlanDialog,
 	DeletePlanDialog,

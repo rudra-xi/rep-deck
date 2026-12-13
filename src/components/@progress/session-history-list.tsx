@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/empty";
 import { useSessionHistory } from "@/hooks";
 import { SessionHistoryListSkeleton } from "@/skeletons";
-import type { SessionHistoryItem } from "@/types/progress";
+import type { SessionHistoryItem } from "@/types";
 
 interface SessionHistoryListProps {
 	initialData?: SessionHistoryItem[];

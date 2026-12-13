@@ -4,7 +4,7 @@ import * as React from "react";
 import type { TooltipValueType } from "recharts";
 import * as RechartsPrimitive from "recharts";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 const THEMES = { light: "", dark: ".dark" } as const;
 

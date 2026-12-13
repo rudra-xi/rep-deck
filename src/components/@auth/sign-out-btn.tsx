@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { signOut } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 interface SignOutButtonProps {
 	className?: string;

@@ -37,8 +37,7 @@ import {
 } from "@/components/ui/popover";
 import { useExerciseInputs } from "@/hooks";
 import { InlineStatSkeleton } from "@/skeletons";
-import type { LoggedSet } from "@/types";
-import type { ExercisePerformanceWithPR } from "@/types/workout-log";
+import type { ExercisePerformanceWithPR, LoggedSet } from "@/types";
 
 interface ExerciseTemplate {
 	id: string;

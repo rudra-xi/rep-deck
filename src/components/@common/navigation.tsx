@@ -19,7 +19,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { navigationData } from "@/constants";
 import { useHideOnScroll } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { Logo } from "./logo";
 import { MobileDock } from "./mobile-dock";
 

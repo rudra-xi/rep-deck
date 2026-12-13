@@ -30,9 +30,8 @@ import {
 } from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
 import { useGoals } from "@/hooks";
-import { computePace, etaWeeks } from "@/lib/goal-pace";
-import { cn } from "@/lib/utils";
-import type { GoalWithProgress } from "@/types/goals";
+import { cn, computePace, etaWeeks } from "@/lib";
+import type { GoalWithProgress } from "@/types";
 import { GoalFormDialog } from "./goal-form-dialog";
 
 interface GoalTrackerCardProps {

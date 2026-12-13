@@ -34,7 +34,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { useLastWorkout } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { WorkoutTableSkeleton } from "@/skeletons";
 
 export interface TopLift {

@@ -25,8 +25,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useWorkoutSession } from "@/hooks";
 import { wouldBePR } from "@/hooks/workout-log-hook/use-exercise-performance";
-import type { LoggedSet } from "@/types";
-import type { ExercisePerformanceWithPR } from "@/types/workout-log";
+import type { ExercisePerformanceWithPR, LoggedSet } from "@/types";
 
 interface ActiveSessionSummaryProps {
 	loggedSets: LoggedSet[];

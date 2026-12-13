@@ -45,7 +45,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { useStrengthChart } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { ChartCardSkeleton } from "@/skeletons";
 
 export interface StrengthTrendDataPoint {

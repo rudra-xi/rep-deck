@@ -14,7 +14,6 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
-import type { WeeklyVolumeResult } from "@/actions/dashboard";
 import { CardsHeader, useUnits } from "@/common";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -23,6 +22,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/components/ui/chart";
+import type { WeeklyVolumeResult } from "@/types";
 
 interface TrainingVolumeTrendProps {
 	data?: WeeklyVolumeResult;

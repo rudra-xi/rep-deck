@@ -11,7 +11,7 @@ import { BackButton, CardsHeader, PageTitleCard } from "@/common";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { buildTermsMailtoUrl, SUPPORT_EMAIL } from "@/lib/contact";
+import { buildTermsMailtoUrl, SUPPORT_EMAIL } from "@/lib";
 
 const SECTIONS = [
 	{ id: "acceptance", num: "01", title: "Acceptance of terms" },

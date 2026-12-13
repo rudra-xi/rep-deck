@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { useProfileForm } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import type { UserProfile } from "@/types";
 
 interface ProfileSectionProps {

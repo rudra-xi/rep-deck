@@ -21,7 +21,7 @@ import {
 	useExercisePerformance,
 	useWorkoutDraft,
 } from "@/hooks";
-import { dayIndexForDate } from "@/lib/weekday-anchor";
+import { dayIndexForDate } from "@/lib";
 import type { LoggedSet } from "@/types";
 import {
 	ActiveSessionSummary,

@@ -39,9 +39,9 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { useLiftDetails } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { ChartCardSkeleton } from "@/skeletons";
-import type { LiftDetailPoint } from "@/types/progress";
+import type { LiftDetailPoint } from "@/types";
 import { type ViewMode, ViewToggle } from "../@common/view-toggle";
 
 interface IndividualLiftDetailsCardProps {

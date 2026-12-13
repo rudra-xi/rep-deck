@@ -23,8 +23,7 @@ import {
 	STATUS_META,
 	VERSION_META,
 } from "@/constants";
-import { getItemsByVersion } from "@/lib/roadmap";
-import { cn } from "@/lib/utils";
+import { cn, getItemsByVersion } from "@/lib";
 
 const STATUS_ICONS: Record<RoadmapStatus, React.ElementType> = {
 	shipped: CheckCircleIcon,

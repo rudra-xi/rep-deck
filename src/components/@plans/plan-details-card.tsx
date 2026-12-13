@@ -8,7 +8,7 @@ import { CardsHeader } from "@/common";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import type { PlanWithStructure } from "@/db/schema";
-import { deriveWeekdayShort } from "@/lib/weekday-anchor";
+import { deriveWeekdayShort } from "@/lib";
 import {
 	CreateDayDialog,
 	DeleteDayDialog,

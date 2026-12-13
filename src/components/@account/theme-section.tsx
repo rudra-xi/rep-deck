@@ -16,7 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { THEME_OPTIONS, type ThemeSlug, useThemeSelection } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 const THEME_ICONS: Record<ThemeSlug, React.ElementType> = {
 	green: PlantIcon,

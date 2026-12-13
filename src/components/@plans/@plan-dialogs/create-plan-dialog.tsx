@@ -32,7 +32,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { useDialogForm } from "@/hooks";
-import { WEEKDAY_NAMES } from "@/lib/weekday-anchor";
+import { WEEKDAY_NAMES } from "@/lib";
 
 const NO_ANCHOR = "none";
 

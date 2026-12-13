@@ -2,10 +2,10 @@
 
 import { format } from "date-fns";
 import { useMemo } from "react";
-import type { ScheduleHeatmapDay } from "@/actions/progress";
 import { DAY_LABELS, HEATMAP_MONTHS, STATUS_STYLE } from "@/constants";
 import { useMediaQuery } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
+import type { ScheduleHeatmapDay } from "@/types";
 
 interface ScheduleHeatmapProps {
 	data: ScheduleHeatmapDay[];

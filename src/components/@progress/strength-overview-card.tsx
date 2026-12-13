@@ -34,7 +34,7 @@ import {
 } from "@/components/ui/table";
 import { useStrengthOverview } from "@/hooks";
 import { ChartCardSkeleton } from "@/skeletons";
-import type { StrengthOverviewPoint } from "@/types/progress";
+import type { StrengthOverviewPoint } from "@/types";
 import { type ViewMode, ViewToggle } from "../@common/view-toggle";
 
 type TimeRange = "2M" | "3M" | "6M" | "1Y";

@@ -7,7 +7,6 @@ import {
 	TrophyIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
-import type { PlanDayBreakdown } from "@/actions/progress";
 import { CardsHeader, useUnits } from "@/common";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,9 +18,9 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/components/ui/empty";
-import { cn } from "@/lib/utils";
-import { deriveWeekdayShort } from "@/lib/weekday-anchor";
+import { cn, deriveWeekdayShort } from "@/lib";
 import { PlanDayBreakdownSkeleton } from "@/skeletons";
+import type { PlanDayBreakdown } from "@/types";
 
 interface PlanDayBreakdownCardProps {
 	data: PlanDayBreakdown[];

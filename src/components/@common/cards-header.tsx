@@ -3,7 +3,7 @@
 import type { Icon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 interface CardsHeaderProps {
 	icon: Icon;

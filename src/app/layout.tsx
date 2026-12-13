@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Zalando_Sans } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import LayoutProvider from "./provider";
 
 const zalandoSans = Zalando_Sans({

@@ -16,7 +16,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useQuickAddMeasurement } from "@/hooks";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 
 export function QuickAddMeasurementForm() {
 	const {

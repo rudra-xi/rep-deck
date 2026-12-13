@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import type { PlanDayBreakdown } from "@/actions/progress";
 import { PageTitleCard, WeightBodyFatTrend } from "@/common";
 import {
 	GoalTrackerCard,
@@ -12,6 +11,7 @@ import {
 	TrainingFrequencyCard,
 	UpperBodyTrend,
 } from "@/progress";
+import type { PlanDayBreakdown } from "@/types";
 
 interface ProgressClientPageProps {
 	initialBreakdown?: PlanDayBreakdown[];

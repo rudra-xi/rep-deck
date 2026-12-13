@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { CardsHeader } from "@/common";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { buildFeedbackMailtoUrl, GITHUB_ISSUES } from "@/lib/contact";
+import { buildFeedbackMailtoUrl, GITHUB_ISSUES } from "@/lib";
 
 export function FeedbackSection() {
 	const [feedbackMailto, setFeedbackMailto] = useState(

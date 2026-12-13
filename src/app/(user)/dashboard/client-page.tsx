@@ -1,12 +1,6 @@
 "use client";
 
-import type {
-	WeeklyConsistencyResult,
-	WeeklyVolumeResult,
-} from "@/actions/dashboard";
-import type { PlanDayBreakdown } from "@/actions/progress";
 import { PageTitleCard, PlanDayBreakdownCard } from "@/common";
-
 import {
 	KpiCards,
 	LastWorkoutCard,
@@ -15,6 +9,11 @@ import {
 	WeeklyConsistencyStrip,
 } from "@/dashboard";
 import { useDashboardData } from "@/hooks";
+import type {
+	PlanDayBreakdown,
+	WeeklyConsistencyResult,
+	WeeklyVolumeResult,
+} from "@/types";
 
 interface DashboardClientPageProps {
 	initialData?: Awaited<

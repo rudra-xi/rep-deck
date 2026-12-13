@@ -1,12 +1,12 @@
 "use client";
 
 import { CheckIcon, MinusIcon, XIcon } from "@phosphor-icons/react";
+import { CardsHeader } from "@/common";
+import { Card, CardContent } from "@/components/ui/card";
 import type {
 	ConsistencyStatus,
 	WeeklyConsistencyResult,
-} from "@/actions/dashboard";
-import { CardsHeader } from "@/common";
-import { Card, CardContent } from "@/components/ui/card";
+} from "@/types";
 
 interface WeeklyConsistencyStripProps {
 	data?: WeeklyConsistencyResult;

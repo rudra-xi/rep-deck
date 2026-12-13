@@ -1,4 +1,4 @@
-import type { HeatmapDayStatus } from "@/actions/progress";
+import type { HeatmapDayStatus } from "@/types";
 
 export const DAY_LABELS = [
 	{ key: "mon", short: "M", full: "Monday" },

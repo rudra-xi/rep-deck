@@ -16,7 +16,7 @@ import {
 	buildMailtoUrl,
 	buildPrivacyMailtoUrl,
 	SUPPORT_EMAIL,
-} from "@/lib/contact";
+} from "@/lib";
 
 const SECTIONS = [
 	{ id: "cover", num: "01", title: "What this policy covers" },
