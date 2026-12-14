@@ -171,20 +171,12 @@ export function TrainingVolumeTrend({
 							fontSize={9}
 							interval={0}
 							tick={(props) => {
-								const { x, y, payload } = props as {
-									x?: number;
-									y?: number;
-									payload?: {
-										value: string;
-										isCurrentWeek: boolean;
-									};
-								};
 								const isCurrent =
-									payload?.isCurrentWeek ?? false;
+									props.index === chartData.length - 1;
 								return (
 									<text
-										x={x}
-										y={y}
+										x={props.x}
+										y={props.y}
 										dy={8}
 										textAnchor="middle"
 										className={
@@ -194,7 +186,7 @@ export function TrainingVolumeTrend({
 										}
 										fontSize={9}
 									>
-										{payload?.value}
+										{props.payload?.value}
 									</text>
 								);
 							}}
