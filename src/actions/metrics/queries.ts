@@ -6,10 +6,7 @@ import { getUserPreferences } from "@/actions/account";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
 import { bodyMeasurements } from "@/db/schema";
-import {
-	formatMeasurement,
-	formatWeight,
-} from "@/lib";
+import { formatMeasurement, formatWeight } from "@/lib";
 
 export async function getMetricsData(timeRange: "3M" | "6M" | "1Y" = "3M") {
 	try {

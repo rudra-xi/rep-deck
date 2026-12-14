@@ -3,10 +3,7 @@
 import { CheckIcon, MinusIcon, XIcon } from "@phosphor-icons/react";
 import { CardsHeader } from "@/common";
 import { Card, CardContent } from "@/components/ui/card";
-import type {
-	ConsistencyStatus,
-	WeeklyConsistencyResult,
-} from "@/types";
+import type { ConsistencyStatus, WeeklyConsistencyResult } from "@/types";
 
 interface WeeklyConsistencyStripProps {
 	data?: WeeklyConsistencyResult;

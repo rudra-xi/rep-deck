@@ -4,9 +4,7 @@ import { format } from "date-fns";
 import { asc, eq } from "drizzle-orm";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
-import {
-	bodyMeasurements,
-} from "@/db/schema";
+import { bodyMeasurements } from "@/db/schema";
 
 export async function getBodyMetrics() {
 	try {

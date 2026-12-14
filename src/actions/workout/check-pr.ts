@@ -2,10 +2,7 @@
 
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
-import {
-	workoutSessions,
-	workoutSets,
-} from "@/db/schema";
+import { workoutSessions, workoutSets } from "@/db/schema";
 
 export async function checkIfPR(
 	userId: string,

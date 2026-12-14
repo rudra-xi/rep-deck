@@ -3,10 +3,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
-import {
-	workoutSessions,
-	workoutSets,
-} from "@/db/schema";
+import { workoutSessions, workoutSets } from "@/db/schema";
 import { toCapitalized } from "@/lib";
 
 export async function getPersonalRecords(exerciseName: string) {

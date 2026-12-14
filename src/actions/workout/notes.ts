@@ -3,9 +3,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
-import {
-	workoutSessions,
-} from "@/db/schema";
+import { workoutSessions } from "@/db/schema";
 
 export async function getLastSessionNote(
 	programId: string,

@@ -6,10 +6,7 @@ import { getUserPreferences } from "@/actions/account";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
 import { bodyMeasurements } from "@/db/schema";
-import {
-	parseMeasurementToIn,
-	parseWeightToKg,
-} from "@/lib";
+import { parseMeasurementToIn, parseWeightToKg } from "@/lib";
 import type { MeasurementFormData } from "@/types";
 
 export async function createMeasurement(formData: MeasurementFormData) {

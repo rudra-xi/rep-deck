@@ -4,11 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getUserPreferences } from "@/actions/account";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
-import {
-	exerciseTemplates,
-	workoutSessions,
-	workoutSets,
-} from "@/db/schema";
+import { exerciseTemplates, workoutSessions, workoutSets } from "@/db/schema";
 import { parseWeightToKg, toCapitalized } from "@/lib";
 import { checkIfPR } from "./check-pr";
 

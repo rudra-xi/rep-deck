@@ -4,10 +4,7 @@ import { format, subDays } from "date-fns";
 import { and, asc, eq, gte } from "drizzle-orm";
 import { getCurrentUser } from "@/actions/auth";
 import { db } from "@/db";
-import {
-	workoutSessions,
-	workoutSets,
-} from "@/db/schema";
+import { workoutSessions, workoutSets } from "@/db/schema";
 import { type Big4Key, resolveBig4Key } from "@/lib";
 import type { StrengthOverviewPoint } from "@/types";
 
