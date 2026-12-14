@@ -12,11 +12,7 @@ import { BackButton, CardsHeader, PageTitleCard } from "@/common";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import {
-	buildMailtoUrl,
-	buildPrivacyMailtoUrl,
-	SUPPORT_EMAIL,
-} from "@/lib";
+import { buildMailtoUrl, buildPrivacyMailtoUrl, SUPPORT_EMAIL } from "@/lib";
 
 const SECTIONS = [
 	{ id: "cover", num: "01", title: "What this policy covers" },
