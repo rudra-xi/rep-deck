@@ -17,7 +17,7 @@ export const userGoals = pgTable(
 			.references(() => users.id, { onDelete: "cascade" }),
 		title: text("title").notNull(),
 		targetType: text("target_type").notNull(), // "lift" | "bodyweight"
-		liftKey: text("lift_key"), // Big4Key | null
+		metricKey: text("metric_key"),
 		startingValue: numeric("starting_value", {
 			precision: 6,
 			scale: 2,

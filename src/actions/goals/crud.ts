@@ -10,13 +10,15 @@ import {
 	workoutSessions,
 	workoutSets,
 } from "@/db/schema";
-import { type Big4Key, resolveBig4Key } from "@/lib";
+import { type Big4Key, resolveBig4Key } from "@/lib/big4-mapping";
 import type {
 	Goal,
 	GoalDirection,
+	GoalMetricKey,
 	GoalTargetType,
 	GoalWithProgress,
-} from "@/types";
+	MeasurementKey,
+} from "@/types/goals";
 
 async function requireAuth() {
 	const { dbUser } = await getCurrentUser();
@@ -28,7 +30,7 @@ function toGoal(row: typeof userGoals.$inferSelect): Goal {
 		id: row.id,
 		title: row.title,
 		targetType: row.targetType as GoalTargetType,
-		liftKey: (row.liftKey as Big4Key | null) ?? null,
+		metricKey: (row.metricKey as GoalMetricKey | null) ?? null,
 		startingValue: Number(row.startingValue),
 		targetValue: Number(row.targetValue),
 		direction: row.direction as GoalDirection,
@@ -49,6 +51,19 @@ function progressPercent(
 	return Math.max(0, Math.min(100, Math.round(pct)));
 }
 
+// Maps a measurement key to the DB column name on bodyMeasurements.
+const MEASUREMENT_FIELD: Record<
+	MeasurementKey,
+	keyof typeof bodyMeasurements.$inferSelect
+> = {
+	arms: "armsIn",
+	forearms: "forearmsIn",
+	thighs: "thighsIn",
+	chest: "chestIn",
+	waist: "waistIn",
+	hips: "hipsIn",
+};
+
 export async function getGoals(): Promise<GoalWithProgress[]> {
 	const user = await requireAuth();
 	if (!user) return [];
@@ -61,11 +76,13 @@ export async function getGoals(): Promise<GoalWithProgress[]> {
 
 	if (rows.length === 0) return [];
 
-	// Current best e1RM per Big4 lift — same math as getStrengthOverview.
-	const bestByLift: Partial<Record<Big4Key, number>> = {};
-	const hasLiftGoal = rows.some((r) => r.targetType === "lift");
+	const needsLift = rows.some((r) => r.targetType === "lift");
+	const needsBodyweight = rows.some((r) => r.targetType === "bodyweight");
+	const needsMeasurement = rows.some((r) => r.targetType === "measurement");
 
-	if (hasLiftGoal) {
+	// Current best e1RM per Big4 lift.
+	const bestByLift: Partial<Record<Big4Key, number>> = {};
+	if (needsLift) {
 		const sets = await db
 			.select({
 				exerciseName: workoutSets.exerciseName,
@@ -87,24 +104,37 @@ export async function getGoals(): Promise<GoalWithProgress[]> {
 		}
 	}
 
-	// Latest bodyweight measurement.
-	let latestWeight: number | null = null;
-	if (rows.some((r) => r.targetType === "bodyweight")) {
+	// Latest measurement row (covers both bodyweight + measurement goals).
+	let latestMeasurement: typeof bodyMeasurements.$inferSelect | null = null;
+	if (needsBodyweight || needsMeasurement) {
 		const [latest] = await db
-			.select({ weightKg: bodyMeasurements.weightKg })
+			.select()
 			.from(bodyMeasurements)
 			.where(eq(bodyMeasurements.userId, user.id))
 			.orderBy(desc(bodyMeasurements.date))
 			.limit(1);
-		latestWeight = latest?.weightKg ? Number(latest.weightKg) : null;
+		latestMeasurement = latest ?? null;
 	}
 
 	return rows.map((row) => {
 		const goal = toGoal(row);
-		const currentValue =
-			goal.targetType === "lift" && goal.liftKey
-				? (bestByLift[goal.liftKey] ?? null)
-				: latestWeight;
+
+		let currentValue: number | null = null;
+		if (goal.targetType === "lift" && goal.metricKey) {
+			currentValue = bestByLift[goal.metricKey as Big4Key] ?? null;
+		} else if (goal.targetType === "bodyweight") {
+			currentValue = latestMeasurement?.weightKg
+				? Number(latestMeasurement.weightKg)
+				: null;
+		} else if (
+			goal.targetType === "measurement" &&
+			goal.metricKey &&
+			latestMeasurement
+		) {
+			const field = MEASUREMENT_FIELD[goal.metricKey as MeasurementKey];
+			const raw = latestMeasurement[field];
+			currentValue = raw != null ? Number(raw) : null;
+		}
 
 		const isComplete =
 			goal.completedAt != null ||
@@ -113,9 +143,6 @@ export async function getGoals(): Promise<GoalWithProgress[]> {
 					? currentValue >= goal.targetValue
 					: currentValue <= goal.targetValue));
 
-		// Pace + ETA are computed client-side from the same chart data
-		// the page already has; server returns null so the card can
-		// decide whether to render them.
 		return {
 			...goal,
 			currentValue,
@@ -137,7 +164,7 @@ export async function getGoals(): Promise<GoalWithProgress[]> {
 export async function createGoal(data: {
 	title: string;
 	targetType: GoalTargetType;
-	liftKey?: Big4Key | null;
+	metricKey?: GoalMetricKey | null;
 	startingValue: number;
 	targetValue: number;
 	direction?: GoalDirection;
@@ -148,8 +175,14 @@ export async function createGoal(data: {
 
 	const title = data.title.trim();
 	if (!title) return { success: false, error: "Title is required" };
-	if (data.targetType === "lift" && !data.liftKey) {
+	if (data.targetType === "lift" && !data.metricKey) {
 		return { success: false, error: "Pick a lift for a lift goal" };
+	}
+	if (data.targetType === "measurement" && !data.metricKey) {
+		return {
+			success: false,
+			error: "Pick a measurement for a measurement goal",
+		};
 	}
 	if (data.targetValue === data.startingValue) {
 		return {
@@ -164,7 +197,7 @@ export async function createGoal(data: {
 			userId: user.id,
 			title,
 			targetType: data.targetType,
-			liftKey: data.liftKey ?? null,
+			metricKey: data.metricKey ?? null,
 			startingValue: data.startingValue,
 			targetValue: data.targetValue,
 			direction:

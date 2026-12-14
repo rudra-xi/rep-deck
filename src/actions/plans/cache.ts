@@ -9,7 +9,7 @@ export async function requireAuth() {
 	return supabaseUser;
 }
 
-export function purgePlansCache() {
+export async function purgePlansCache() {
 	revalidatePath("/plans", "page");
 	revalidatePath("/plans/[id]", "page");
 }
