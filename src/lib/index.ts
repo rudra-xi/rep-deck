@@ -1,6 +1,7 @@
 export * from "./big4-mapping";
 export * from "./contact";
 export * from "./format-target-reps";
+export * from "./generate-default-avatar-seed";
 export * from "./goal-pace";
 export * from "./roadmap";
 export * from "./start-of-week";

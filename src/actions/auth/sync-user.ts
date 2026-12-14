@@ -3,12 +3,8 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { toCapitalized } from "@/lib";
+import { generateDefaultAvatarSeed, toCapitalized } from "@/lib";
 import { createClient } from "@/utils/supabase/server";
-
-export async function generateDefaultAvatarSeed(identifier: string) {
-	return `thumb-${identifier.slice(0, 8)}`;
-}
 
 export async function syncUserWithDatabase() {
 	try {
