@@ -25,7 +25,7 @@
 			"@/auth": ["./src/components/@auth"],
 			"@/metrics": ["./src/components/@metrics"],
 			"@/common": ["./src/components/@common"],
-			"@/skeletons": ["./src/components/@common/skeletons"],
+			"@/skeletons": ["./src/components/@skeletons"],
 			"@/landing": ["./src/components/@landing"],
 			"@/dashboard": ["./src/components/@dashboard"],
 			"@/plans": ["./src/components/@plans"],
