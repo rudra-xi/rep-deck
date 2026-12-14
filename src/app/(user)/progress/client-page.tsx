@@ -11,18 +11,14 @@ import {
 	TrainingFrequencyCard,
 	UpperBodyTrend,
 } from "@/progress";
-import type { PlanDayBreakdown } from "@/types";
+import type { GoalWithProgress } from "@/types/goals";
 
 interface ProgressClientPageProps {
-	initialBreakdown?: PlanDayBreakdown[];
-	anchorWeekday?: number | null;
-	programName?: string;
+	initialGoals?: GoalWithProgress[];
 }
 
 export default function ProgressClientPage({
-	initialBreakdown = [],
-	anchorWeekday = null,
-	programName,
+	initialGoals = [],
 }: ProgressClientPageProps) {
 	const [timeRange, setTimeRange] = useState<"2M" | "3M" | "6M" | "1Y">("3M");
 
@@ -37,7 +33,7 @@ export default function ProgressClientPage({
 			<div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start w-full">
 				<SessionHistoryList />
 				<GoalTrackerCard
-					initialData={[]}
+					initialData={initialGoals}
 					bodyWeightPoints={[]}
 					liftPointsByKey={{}}
 				/>
