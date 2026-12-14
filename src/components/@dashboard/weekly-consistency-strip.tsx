@@ -3,6 +3,7 @@
 import { CheckIcon, MinusIcon, XIcon } from "@phosphor-icons/react";
 import { CardsHeader } from "@/common";
 import { Card, CardContent } from "@/components/ui/card";
+import { WeeklyConsistencySkeleton } from "@/skeletons";
 import type { ConsistencyStatus, WeeklyConsistencyResult } from "@/types";
 
 interface WeeklyConsistencyStripProps {
@@ -39,13 +40,7 @@ export function WeeklyConsistencyStrip({
 	loading = false,
 }: WeeklyConsistencyStripProps) {
 	if (loading || !data) {
-		return (
-			<Card size="sm" className="fcard-flat w-full">
-				<CardContent className="p-4">
-					<div className="h-24 animate-pulse bg-muted/30" />
-				</CardContent>
-			</Card>
-		);
+		return <WeeklyConsistencySkeleton />
 	}
 
 	const { mode, weeks } = data;

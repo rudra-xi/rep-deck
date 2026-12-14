@@ -22,6 +22,7 @@ import {
 	ChartTooltip,
 	ChartTooltipContent,
 } from "@/components/ui/chart";
+import { TrainingVolumeSkeleton } from "@/skeletons";
 import type { WeeklyVolumeResult } from "@/types";
 
 interface TrainingVolumeTrendProps {
@@ -50,11 +51,7 @@ export function TrainingVolumeTrend({
 
 	if (loading || !data) {
 		return (
-			<Card size="sm" className="fcard-flat w-full">
-				<CardContent className="p-4">
-					<div className="h-32 animate-pulse bg-muted/30" />
-				</CardContent>
-			</Card>
+			<TrainingVolumeSkeleton/>
 		);
 	}
 
